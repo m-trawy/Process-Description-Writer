@@ -73,6 +73,8 @@ Want to see what it makes first? Open [`examples/c201/`](examples/c201/).
 
 ## How it works
 
+![How it works: your source, Claude reads it, number and check, your Word PD](docs/how-it-works.svg)
+
 **Claude makes the engineering judgements; tested scripts do the reading, numbering,
 checking and typesetting.**
 
