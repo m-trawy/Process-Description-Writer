@@ -1,0 +1,6 @@
+# The Python side uses the standard library only.
+# Nothing to install.
+#
+# Optional, for Step 2B draft enrichment and Step 4 rendering, install as system
+# packages rather than with pip:  pandoc, poppler-utils (pdftotext, pdftoppm),
+# libreoffice (soffice).

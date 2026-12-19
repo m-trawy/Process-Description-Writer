@@ -1,0 +1,709 @@
+{
+ "meta": {
+  "title": "Process Description",
+  "unit": "Itaconic Acid Recovery & Purification",
+  "project": "Production of 7,000 MTPA Methacrylic Acid (MAA) Project",
+  "client": "QYK",
+  "docNo": "TBA",
+  "rev": "0",
+  "date": "12/09/2026",
+  "stage": "BAS",
+  "purpose": "Issued for Review"
+ },
+ "revisions": [
+  {
+   "rev": "0",
+   "date": "12/09/2026",
+   "description": "Issued for Review",
+   "prepared": "M. Abdelrahman",
+   "checked": "M. Osama",
+   "approved": ""
+  }
+ ],
+ "history": [
+  {
+   "rev": "0",
+   "change": "First issue. Restructured to the T-Labs process description template; superseded (struck-through) text removed<<; open points collected in Annex A>>."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Introduction"
+  },
+  {
+   "type": "p",
+   "text": "This document describes the Itaconic Acid (IA) Recovery and Purification Section of the 7,000 t/yr methacrylic acid (MAA) project. The section receives harvested fermentation broth from the main fermenters and delivers dry crystalline IA of at least 99.5 wt% purity {TBC: Product purity and moisture are design targets; achievable values to be confirmed by crystallization and purification test work | Process} to product storage or to the downstream decarboxylation section, where IA is converted to MAA."
+  },
+  {
+   "type": "p",
+   "text": "The recovery train consists of primary solid-liquid separation, two-stage counter-current biomass washing, mechanical dewatering of the spent biomass, centrate polishing, and two crystallization stages with activated carbon and ion-exchange purification between them. Spent fungal biomass is sent to the biomass valorization section."
+  },
+  {
+   "type": "h2",
+   "text": "Scope and battery limits"
+  },
+  {
+   "type": "p",
+   "text": "The scope starts at the inlet of the Fermentation Broth Storage and Buffer Tanks (10-TK-05A/B) and ends at the outlet of the product dryer. Media preparation, sterilization and fermentation (upstream), and decarboxylation of IA to MAA (downstream), are described in separate process descriptions."
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Stream",
+    "From / to",
+    "Type"
+   ],
+   "rows": [
+    [
+     "Harvested fermentation broth",
+     "From the main fermenters",
+     "Feed"
+    ],
+    [
+     "Fresh wash water (heated)",
+     "Demineralized / process water<< - {HOLD#washsrc: wash water source - demineralized or process water, and heating medium | Process}>>",
+     "Utility / feed"
+    ],
+    [
+     "Dewatered biomass cake",
+     "To biomass valorization section",
+     "By-product"
+    ],
+    [
+     "Polishing sludge",
+     "To sludge collection, then disposal or co-valorization",
+     "Waste / by-product"
+    ],
+    [
+     "Mother liquor purge",
+     "From the first crystallization loop<<; destination {HOLD: destination of first-crystallization mother liquor purge | Process}>>",
+     "Effluent"
+    ],
+    [
+     "Dry crystalline IA",
+     "To product bagging / silos or MAA decarboxylation feed hopper",
+     "Product"
+    ]
+   ],
+   "widths": [
+    30,
+    48,
+    22
+   ],
+   "caption": "Table 1 - Battery-limit streams"
+  },
+  {
+   "type": "h2",
+   "text": "Reference documents"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Process Flow Diagram, IA Recovery and Purification {HOLD: PFD and P&ID document numbers | Process}",
+    "Heat and Material Balance (preliminary mass balance used in this revision)",
+    "Process descriptions for fermentation and for MAA decarboxylation"
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Abbreviations"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Abbreviation",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "IA",
+     "Itaconic acid"
+    ],
+    [
+     "MAA",
+     "Methacrylic acid"
+    ],
+    [
+     "IX",
+     "Ion exchange"
+    ],
+    [
+     "MTPA, t/yr",
+     "Metric tonnes per year"
+    ],
+    [
+     "ML",
+     "Mother liquor"
+    ],
+    [
+     "PFD / P&ID",
+     "Process flow diagram / piping and instrumentation diagram"
+    ]
+   ],
+   "widths": [
+    25,
+    75
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "Design basis summary"
+  },
+  {
+   "type": "p",
+   "text": "The flow rates in this document are taken from the preliminary mass balance at nominal operating conditions.<< Design capacity, turndown and annual operating hours {HOLD: design margin over nominal, turndown and on-stream hours | Process}.>>"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Parameter",
+    "Nominal value",
+    "Basis"
+   ],
+   "rows": [
+    [
+     "Fermentation broth to primary separation",
+     "20,700 kg/h (approx. 20 m³/h)",
+     "Preliminary mass balance"
+    ],
+    [
+     "Dissolved IA in broth",
+     "1,600.0 kg/h",
+     "Preliminary mass balance"
+    ],
+    [
+     "Dry fungal biomass in broth",
+     "600.0 kg/h",
+     "Preliminary mass balance"
+    ],
+    [
+     "Primary / washed cake dry solids",
+     "20.0 wt% {TBC: Assumed decanter cake dryness; to be confirmed by vendor test | Process}",
+     "Assumption"
+    ],
+    [
+     "Fresh wash ratio, second stage",
+     "2.0 kg water / kg retained cake liquor",
+     "Design choice"
+    ],
+    [
+     "Dewatered cake dry solids",
+     "30.0 wt% target {TBC: Screw-press cake dryness without polymer to be confirmed by vendor test | Process}",
+     "Target"
+    ],
+    [
+     "First crystallization temperature",
+     "15 °C",
+     "Proposed"
+    ],
+    [
+     "Product specification",
+     "≥ 99.5 wt% IA, ≤ 0.5 wt% moisture",
+     "Target"
+    ]
+   ],
+   "widths": [
+    40,
+    38,
+    22
+   ],
+   "caption": "Table 2 - Nominal design basis"
+  },
+  {
+   "type": "h2",
+   "text": "Itaconic acid recovery balance"
+  },
+  {
+   "type": "p",
+   "text": "The second-stage centrate and the press liquor are internal recycles and are not counted as recovered product. The recovery figures below apply up to the inlet of centrate polishing.<< IA losses with the polishing sludge, the mother liquor purge and the adsorbents are not yet included {HOLD: IA losses in polishing sludge, ML purge, carbon and IX, and overall section yield to dry product | Process}.>>"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Item",
+    "IA, kg/h",
+    "% of IA feed"
+   ],
+   "rows": [
+    [
+     "IA in fermentation broth",
+     "1,600.0",
+     "100.00"
+    ],
+    [
+     "Recovered in primary centrate",
+     "1,414.5",
+     "88.41"
+    ],
+    [
+     "Recovered in first-stage wash centrate (net)",
+     "171.8",
+     "10.74"
+    ],
+    [
+     "Total IA to centrate collection",
+     "1,586.3",
+     "99.14"
+    ],
+    [
+     "Lost with dewatered biomass cake",
+     "13.8",
+     "0.86"
+    ]
+   ],
+   "widths": [
+    60,
+    20,
+    20
+   ],
+   "caption": "Table 3 - IA recovery before centrate polishing (92.6 % of the IA retained in the primary cake is recovered by washing and pressing)"
+  },
+  {
+   "type": "h1",
+   "text": "Process principles",
+   "x": true
+  },
+  {
+   "type": "p",
+   "text": "IA is a weak, unsaturated dicarboxylic acid produced by aerobic fungal fermentation of glucose {TBC: Organism and fermentation basis to be confirmed against the fermentation process description | Process}. The recovery scheme relies on three properties of IA in aqueous solution:",
+   "x": true
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Solubility falls steeply with temperature.** Concentrating the clarified solution and then cooling it produces supersaturation, so IA crystallizes while sugars, salts and other by-products stay in the mother liquor. Two crystallization stages in series give the purity margin {TBC: Solubility basis and crystallization yields to be confirmed by test work | Process}.",
+    "**At low pH IA is mostly undissociated.** This limits IA uptake on the ion-exchange resins and on activated carbon, while ionic impurities (metal cations, chloride, sulfate) are removed {@ixph}.",
+    "**IA is heat sensitive.** At elevated temperature IA can isomerize to citraconic and mesaconic acids. Evaporation is therefore carried out under vacuum to keep the liquor temperature low {TBC: Maximum allowable liquor temperature and residence time to be defined | Process}."
+   ],
+   "x": true
+  },
+  {
+   "type": "p",
+   "text": "No chemical reaction is intended in the recovery section.",
+   "x": true
+  },
+  {
+   "type": "h1",
+   "text": "Process description"
+  },
+  {
+   "type": "h2",
+   "text": "Broth receipt and buffering",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "Harvested broth is transferred in sequence from three parallel main fermenters {TBC: Basis of three fermenters to be reconciled with the installed fermenter count and harvest schedule | Process} to the Fermentation Broth Storage and Buffer Tanks (10-TK-05A/B). The tanks absorb the batch-to-batch harvest fluctuations and turn the batch harvests into a continuous, steady feed to primary separation. Gentle agitation keeps the biomass in suspension.<< Tank working volume and hold-up time {HOLD: buffer tank volume, hold-up time and operating philosophy of A/B (parallel or fill/draw) | Process}. Broth transfer to the decanters {HOLD: feed pumps and feed flow control to the primary decanters | Process}.>>"
+  },
+  {
+   "type": "h2",
+   "text": "Primary solid-liquid separation",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "Primary separation is done in horizontal solid-bowl scroll Decanter Centrifuges (10-ME-010A/B/C), arranged 3 × 50 % (two operating in parallel, one installed standby). Each decanter is rated for 10.0 m³/h normal and 12.0 m³/h design feed, giving 20.0 m³/h normal and 24.0 m³/h design with two units operating."
+  },
+  {
+   "type": "p",
+   "text": "At nominal conditions the decanters separate 20,700 kg/h of broth, containing 1,600.0 kg/h of dissolved IA and 600.0 kg/h of dry biomass, into two streams:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Primary centrate**, approx. 17,700 kg/h with 1,414.5 kg/h of dissolved IA (88.41 % of the IA feed), flows to the Centrate Collection Tank (10-TK-013).",
+    "**Primary biomass cake**, approx. 3,000 kg/h at 20.0 wt% dry solids (600.0 kg/h biomass and 2,400.0 kg/h retained liquor carrying 185.5 kg/h of IA), is carried by the Shaftless Screw Conveyor (10-CV-010) to the First-Stage Repulping Vessel (10-TK-011)."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Biomass washing - first stage",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "The washing step recovers the IA held in the cake liquor. It works counter-current: fresh water is added only at the second stage, and the IA-bearing liquors from downstream are recycled upstream.[[ This keeps the total water added, and therefore the downstream evaporation duty, low.]]"
+  },
+  {
+   "type": "p",
+   "text": "In the agitated First-Stage Repulping Vessel (10-TK-011) the primary cake (3,000 kg/h) is resuspended in recycled wash liquor, made up of 4,800 kg/h of second-stage centrate and 1,000 kg/h of screw-press liquor. The Repulped Slurry Pumps (10-PU-011A/B, progressive cavity<< {HOLD: sparing of 10-PU-011A/B, 10-PU-012A/B and 10-PU-015A/B (one operating / one standby assumed) | Process}>>) deliver the slurry (8,800 kg/h, 242.8 kg/h of IA) to the First-Stage Washing Decanter (10-ME-011). The decanter produces:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**First-stage centrate**, approx. 5,800 kg/h with 171.8 kg/h of IA, routed to the Centrate Collection Tank (10-TK-013), where it joins the primary centrate.",
+    "**Partially washed cake**, approx. 3,000 kg/h at 20.0 wt% dry solids (2,400.0 kg/h retained liquor with 71.1 kg/h of IA), carried by the Shaftless Screw Conveyor (10-CV-011) to the Second-Stage Repulping Vessel (10-TK-012)."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Biomass washing - second stage",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "In the agitated Second-Stage Repulping Vessel (10-TK-012) the partially washed cake is mixed with 4,800 kg/h of heated fresh wash water {HOLD: wash water temperature | Process}. This is a wash ratio of 2.0 kg of water per kg of retained cake liquor. The Repulped Slurry Pumps (10-PU-012A/B, progressive cavity) deliver the slurry (7,800 kg/h, 71.1 kg/h of IA) to the Second-Stage Washing Decanter (10-ME-012). One common installed standby decanter {HOLD: tag of the common standby washing decanter (10-ME-xxx) and its switching arrangement between stages | Process} backs up both 10-ME-011 and 10-ME-012. The decanter produces:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Second-stage centrate**, approx. 4,800 kg/h with 47.4 kg/h of IA, recycled to 10-TK-011 as first-stage wash liquor.",
+    "**Washed cake**, approx. 3,000 kg/h at 20.0 wt% dry solids (2,400.0 kg/h retained liquor with 23.7 kg/h of IA), sent to mechanical dewatering."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "<<[[Fresh water flow is set in ratio to the cake flow so that the wash ratio is held {INF-M#wash: Fresh wash water is controlled in ratio to the cake (or decanter feed) flow || Wash ratio of 2.0 stated as a design parameter; control not described in draft}.]] Level control of 10-TK-011 and 10-TK-012 {HOLD#levels: level control of the repulping vessels and capacity basis of the washing decanters | Process}.>>"
+  },
+  {
+   "type": "h2",
+   "text": "Biomass dewatering",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "The washed cake (3,000 kg/h) is fed to the enclosed, low-speed, high-torque Screw Presses (10-PR-010/011), arranged 2 × 100 % (one operating, one installed standby). They press the cake from 20.0 to 30.0 wt% dry solids without polymer addition, which recovers more of the dissolved IA. The presses produce:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Press liquor**, approx. 1,000 kg/h with 9.9 kg/h of IA, collected in the Press Liquor Collection Tank (10-TK-015) and recycled by the Press Liquor Pumps (10-PU-015A/B, progressive cavity) to 10-TK-011.",
+    "**Dewatered biomass cake**, approx. 2,000 kg/h at 30.0 wt% dry solids (1,400.0 kg/h moisture with 13.8 kg/h of residual IA), discharged by the Shaftless Screw Conveyor (10-CV-012) to the biomass valorization battery limit."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Centrate collection and polishing",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "The primary centrate (17,700 kg/h) and the first-stage centrate (5,800 kg/h) combine in the Centrate Collection Tank (10-TK-013). The combined stream is approx. 23,500 kg/h (about 22.8 m³/h) carrying 1,586.3 kg/h of IA (about 6.75 wt%). The tank buffers the flow to the polishing step."
+  },
+  {
+   "type": "p",
+   "text": "Self-cleaning Disc-Stack Centrifuges (10-ME-013A/B) {HOLD: sparing of 10-ME-013A/B and centrate feed pumps from 10-TK-013 | Process} remove the fine mycelial debris and colloidal solids that pass the decanters.[[ This protects the evaporator from fouling and limits colour and impurity carry-over to crystallization.]] The discharged sludge goes to a sludge collection drum/tank {HOLD#sludge: tag of sludge collection drum/tank and final routing of the sludge (disposal or co-valorization with biomass cake) | Process}."
+  },
+  {
+   "type": "p",
+   "text": "The clarified IA solution is held in the Clarified Itaconic Acid Storage Tank (10-TK-014). The Clarified IA Transfer Pumps (10-PU-013A/B, centrifugal) send it to first evaporation."
+  },
+  {
+   "type": "h2",
+   "text": "First evaporation and crystallization",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "The clarified solution is concentrated under vacuum in the First Multi-Effect Evaporator Package<< (10-XX-xxx {HOLD: equipment tags for all items shown as 10-XX-xxx | Process})>> to the concentration needed for crystallization {HOLD#evap1: evaporator outlet IA concentration, number of effects, heating medium and vacuum system | Process}. Evaporator condensate is recovered and reused for crystal dissolution if it meets the required water quality {HOLD#cond: condensate quality specification for reuse, and routing of surplus condensate | Process}."
+  },
+  {
+   "type": "p",
+   "text": "The concentrated liquor is cooled to 15 °C in Cooling Crystallizers<< (10-XX-xxx)>>. Crude IA crystals nucleate and grow, while residual sugars, fermentation salts and other by-products stay in the mother liquor.<<[[ Cooling to 15 °C requires chilled water rather than cooling water {INF-M#chw: Crystallizer coolant is chilled water || 15 °C operating temperature is below achievable cooling-water temperature}.]] Cooling rate and residence time {HOLD#cryst: crystallizer cooling profile, residence time and crystal size target | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The crystal slurry is separated in Crude Crystal Centrifuges<< (10-XX-xxx)>> {HOLD: centrifuge type - pusher or peeler - to be selected (reviewer comment: check type) | Process}. The crude crystals go to dissolution. Most of the mother liquor is recycled to the first evaporation/crystallization loop to recover its IA. A controlled purge removes soluble non-IA impurities, which would otherwise build up in the loop {HOLD#purge: ML purge rate, its control and its destination | Process}."
+  },
+  {
+   "type": "h2",
+   "text": "Crystal dissolution and purification",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "The crude crystals are redissolved in recovered evaporator condensate to make a clean feed liquor for adsorption and ion-exchange polishing {HOLD: dissolution vessel tag, target IA concentration and temperature | Process}."
+  },
+  {
+   "type": "p",
+   "text": "The redissolved liquor passes through Activated Carbon Fixed Beds<< (10-XX-xxx)>>, which remove colour bodies and hydrophobic organics. Decolorization is placed after the first crystallization because the impurity load is lower at this point, which reduces carbon consumption and IA lost by adsorption {TBC#carbon: Fixed-bed configuration replaces the powdered-carbon dosing in the earlier text; carbon type, bed arrangement and regeneration or replacement to be confirmed | Process}. Carbon fines are removed downstream of the beds where the selected system requires it {HOLD: carbon fines guard filter - required or not | Process}."
+  },
+  {
+   "type": "p",
+   "text": "The decolorized solution then flows through Strong-Acid Cation Exchange columns<< (10-XX-xxx)>>, which remove trace metal and ammonium cations (Fe, Ca, Mg, NH₄⁺), and then through Weak/Medium-Base Anion Exchange columns<< (10-XX-xxx)>>, which remove residual inorganic anions (Cl⁻, SO₄²⁻). Resin selection and operating pH keep IA mostly undissociated, which limits resin capacity loss and IA co-adsorption {TBC#ixph: IX resin type and operating pH to be validated to minimize IA co-adsorption | Process}.<< Column arrangement, regeneration chemicals and regeneration effluent {HOLD#ix: IX column arrangement (lead/lag, duty/regeneration), regenerants and regeneration effluent routing | Process}.>>"
+  },
+  {
+   "type": "h2",
+   "text": "Second evaporation and crystallization",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "The purified solution is concentrated by evaporation in the Second Evaporator<< (10-XX-xxx)>> to the concentration needed for the second crystallization {HOLD: second evaporator type, operating pressure and outlet concentration | Process}. It is then cooled under controlled conditions in the Second Crystallizers<< (10-XX-xxx)>> to grow purified IA crystals. This stage further reduces the impurities left in the crystalline product."
+  },
+  {
+   "type": "p",
+   "text": "The second-stage mother liquor is recycled within the section {HOLD: second-stage ML return point - first crystallization loop or crystal dissolution (draft states both) | Process}."
+  },
+  {
+   "type": "h2",
+   "text": "Final crystal separation and drying",
+   "ref": "<<PFD sheet TBA>>"
+  },
+  {
+   "type": "p",
+   "text": "Purified crystals are separated in the Final Product Centrifuges<< (10-XX-xxx)>> and dried in the Product Drying Package<< (10-PK-xxx)>> to at most 0.5 wt% moisture and at least 99.5 wt% purity. The dryer is a gentle-handling type to limit crystal breakage {HOLD: dryer type - fluidized-bed or rotary - to be selected; shown as a package on the PFD with a duty specification for vendors (reviewer comment) | Process}. Dry IA is conveyed to product bagging/silos or to the MAA decarboxylation feed hopper {HOLD: product split between storage and decarboxylation feed, and conveying method | Process}."
+  },
+  {
+   "type": "h1",
+   "text": "Control philosophy and key process variables"
+  },
+  {
+   "type": "p",
+   "text": "The draft does not yet define the control philosophy. At basic engineering stage the following control points need to be defined:",
+   "x": true,
+   "gap": true
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Control point",
+    "Purpose",
+    "Status"
+   ],
+   "rows": [
+    [
+     "Feed flow from 10-TK-05A/B to decanters",
+     "Sets section throughput; stable decanter load",
+     "{HOLD: throughput setter and decanter feed flow control | Process}"
+    ],
+    [
+     "Fresh wash water to 10-TK-012",
+     "Holds wash ratio 2.0 kg/kg",
+     "{@wash}"
+    ],
+    [
+     "Levels 10-TK-011/012/013/014/015",
+     "Inventory along the train",
+     "{@levels}"
+    ],
+    [
+     "Evaporator outlet concentration",
+     "Supersaturation for crystallization",
+     "{@evap1}"
+    ],
+    [
+     "Crystallizer temperature (15 °C)",
+     "Yield and crystal size",
+     "{@cryst}"
+    ],
+    [
+     "ML recycle / purge ratio",
+     "Impurity accumulation vs IA loss",
+     "{@purge}"
+    ],
+    [
+     "IX run length / breakthrough",
+     "Product ionic purity",
+     "{HOLD: IX breakthrough monitoring (conductivity/pH) and switching | Process}"
+    ],
+    [
+     "Dryer outlet moisture",
+     "Product moisture ≤ 0.5 wt%",
+     "{HOLD: dryer control basis | Process}"
+    ]
+   ],
+   "widths": [
+    36,
+    34,
+    30
+   ],
+   "x": true,
+   "gap": true
+  },
+  {
+   "type": "h1",
+   "text": "Operating modes"
+  },
+  {
+   "type": "p",
+   "text": "Normal operation is continuous from the buffer tanks onward, and batch harvests are smoothed by 10-TK-05A/B.<< Start-up, shutdown, standby changeover of the decanters, CIP of centrifuges and evaporators, and the IX and carbon regeneration cycles {HOLD#modes: operating modes - start-up, shutdown, CIP, regeneration cycles | Process}.>>"
+  },
+  {
+   "type": "h1",
+   "text": "Safeguarding and protective systems"
+  },
+  {
+   "type": "p",
+   "text": "{HOLD: safeguarding - dust explosion protection for IA dryer and conveying, vacuum system protection, IX regenerant handling; to be defined after HAZID | Process Safety}",
+   "x": true,
+   "gap": true
+  },
+  {
+   "type": "h1",
+   "text": "Utilities and chemicals"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Utility / chemical",
+    "User"
+   ],
+   "rows": [
+    [
+     "Fresh wash water (heated)<< {@washsrc}>>",
+     "Second-Stage Repulping Vessel (10-TK-012)"
+    ],
+    [
+     "[[Heating medium<< {@evap1}>>]]",
+     "Evaporators, dryer"
+    ],
+    [
+     "<<[[Chilled water {@chw}]]>>",
+     "Cooling crystallizers"
+    ],
+    [
+     "Vacuum<< {@evap1}>>",
+     "First evaporator"
+    ],
+    [
+     "Activated carbon<< {@carbon}>>",
+     "Carbon beds"
+    ],
+    [
+     "[[IX regenerants<< {@ix}>>]]",
+     "Cation and anion exchange columns"
+    ],
+    [
+     "[[CIP chemicals<< {@modes}>>]]",
+     "Centrifuges, evaporators"
+    ]
+   ],
+   "widths": [
+    40,
+    60
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "Effluents, emissions and wastes"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Dewatered biomass cake (approx. 2,000 kg/h, 30 wt% DS) to biomass valorization.",
+    "Disc-stack polishing sludge to sludge collection<< {@sludge}>>.",
+    "First-crystallization mother liquor purge<< {@purge}>>.",
+    "[[IX regeneration effluent<< {@ix}>>.]]",
+    "[[Spent activated carbon<< {@carbon}>>.]]",
+    "[[Surplus evaporator condensate<< {@cond}>>.]]",
+    "[[Dryer exhaust air, dedusted<< {HOLD: dryer exhaust dedusting and emission point | Process}>>.]]"
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "Main equipment list"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Description",
+    "Tag",
+    "Arrangement"
+   ],
+   "rows": [
+    [
+     "Fermentation Broth Storage and Buffer Tanks",
+     "10-TK-05A/B",
+     "2, agitated"
+    ],
+    [
+     "Primary Decanter Centrifuges",
+     "10-ME-010A/B/C",
+     "3 × 50 %"
+    ],
+    [
+     "Shaftless Screw Conveyors",
+     "10-CV-010/011/012",
+     "1 each"
+    ],
+    [
+     "First-Stage Repulping Vessel",
+     "10-TK-011",
+     "1, agitated"
+    ],
+    [
+     "First-Stage Repulped Slurry Pumps (PCP)",
+     "10-PU-011A/B",
+     "2"
+    ],
+    [
+     "First-Stage Washing Decanter",
+     "10-ME-011",
+     "1 + common standby"
+    ],
+    [
+     "Second-Stage Repulping Vessel",
+     "10-TK-012",
+     "1, agitated"
+    ],
+    [
+     "Second-Stage Repulped Slurry Pumps (PCP)",
+     "10-PU-012A/B",
+     "2"
+    ],
+    [
+     "Second-Stage Washing Decanter",
+     "10-ME-012",
+     "1 + common standby"
+    ],
+    [
+     "Common Standby Washing Decanter",
+     "<<10-ME-xxx>>",
+     "1"
+    ],
+    [
+     "Screw Presses",
+     "10-PR-010/011",
+     "2 × 100 %"
+    ],
+    [
+     "Press Liquor Collection Tank",
+     "10-TK-015",
+     "1"
+    ],
+    [
+     "Press Liquor Pumps (PCP)",
+     "10-PU-015A/B",
+     "2"
+    ],
+    [
+     "Centrate Collection Tank",
+     "10-TK-013",
+     "1"
+    ],
+    [
+     "Disc-Stack Centrifuges",
+     "10-ME-013A/B",
+     "2"
+    ],
+    [
+     "Clarified IA Storage Tank",
+     "10-TK-014",
+     "1"
+    ],
+    [
+     "Clarified IA Transfer Pumps",
+     "10-PU-013A/B",
+     "2"
+    ],
+    [
+     "Evaporators, crystallizers, centrifuges, carbon beds, IX columns",
+     "<<10-XX-xxx>>",
+     "<<Tags TBA>>"
+    ],
+    [
+     "Product Drying Package",
+     "<<10-PK-xxx>>",
+     "1"
+    ]
+   ],
+   "widths": [
+    54,
+    24,
+    22
+   ]
+  }
+ ]
+}

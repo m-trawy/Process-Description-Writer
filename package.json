@@ -1,0 +1,16 @@
+{
+  "name": "process-description-skill",
+  "version": "1.1.0",
+  "description": "T-Labs Engineering process description skill - generates a branded Word PD from a draft, a process graph, or an Aspen Plus case",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build_docx.js",
+    "example": "python3 scripts/number_markers.py assets/example_source_with_spans.json /tmp/c.json --register-out /tmp/g.json && python3 scripts/check_pd.py /tmp/c.json && node scripts/build_docx.js /tmp/c.json /tmp/example.docx"
+  },
+  "dependencies": {
+    "docx": "^9.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

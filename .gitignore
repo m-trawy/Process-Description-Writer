@@ -1,0 +1,20 @@
+# working output
+/*.docx
+/*.pdf
+/analysis.json
+/analysis.md
+/content.json
+/source.json
+/gaps.json
+*.skill
+
+# runtimes
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+
+# editors and os
+.DS_Store
+.vscode/
+.idea/
