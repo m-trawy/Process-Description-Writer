@@ -1,0 +1,371 @@
+{
+    "schema_version": "1.0",
+    "generator": "pid-to-kg 0.1.0",
+    "generated_at": "2026-01-01T00:00:00Z",
+    "plant": {
+        "id": "mini",
+        "name": "Mini plant",
+        "sheets": [
+            "SHEET:P01"
+        ]
+    },
+    "nodes": [
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {},
+            "provenance": [],
+            "id": "PLANT:mini",
+            "type": "Plant",
+            "label": "mini"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "drawing_number": "PID-1",
+                "title": "Mini",
+                "revision": "0"
+            },
+            "provenance": [],
+            "id": "SHEET:P01",
+            "type": "Sheet",
+            "label": "PID-1"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "direction": "source"
+            },
+            "provenance": [],
+            "id": "BOUNDARY:RAW WATER",
+            "type": "Boundary",
+            "label": "RAW WATER"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {},
+            "provenance": [],
+            "id": "TK-100",
+            "type": "Equipment",
+            "label": "TK-100",
+            "tag": "TK-100",
+            "kind": "tank",
+            "name": "RAW WATER TANK"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "driver": "VFD"
+            },
+            "provenance": [],
+            "id": "P-101",
+            "type": "Equipment",
+            "label": "P-101",
+            "tag": "P-101",
+            "kind": "centrifugal_pump",
+            "name": "TRANSFER PUMP"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "fail_position": "FC"
+            },
+            "provenance": [],
+            "id": "FV-101",
+            "type": "Component",
+            "label": "FV-101",
+            "tag": "FV-101",
+            "kind": "control_valve"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {},
+            "provenance": [],
+            "id": "P01.V1",
+            "type": "Component",
+            "label": "check valve",
+            "kind": "check_valve"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {},
+            "provenance": [],
+            "id": "TK-200",
+            "type": "Equipment",
+            "label": "TK-200",
+            "tag": "TK-200",
+            "kind": "tank"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "line_number": "3\"-PW-001"
+            },
+            "provenance": [],
+            "id": "P01.L1.1",
+            "type": "PipeSegment",
+            "label": "3\"-PW-001",
+            "tag": "3\"-PW-001"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "line_number": "3\"-PW-002"
+            },
+            "provenance": [],
+            "id": "P01.L2.1",
+            "type": "PipeSegment",
+            "label": "3\"-PW-002",
+            "tag": "3\"-PW-002"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "line_number": "3\"-PW-002"
+            },
+            "provenance": [],
+            "id": "P01.L2.2",
+            "type": "PipeSegment",
+            "label": "3\"-PW-002",
+            "tag": "3\"-PW-002"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "line_number": "3\"-PW-002"
+            },
+            "provenance": [],
+            "id": "P01.L2.3",
+            "type": "PipeSegment",
+            "label": "3\"-PW-002",
+            "tag": "3\"-PW-002"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "variable": "flow",
+                "loop_key": "F-101",
+                "inline": true
+            },
+            "provenance": [],
+            "id": "FT-101",
+            "type": "Instrument",
+            "label": "FT-101",
+            "tag": "FT-101",
+            "kind": "transmitter"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "variable": "flow",
+                "location": "dcs"
+            },
+            "provenance": [],
+            "id": "FIC-101",
+            "type": "Instrument",
+            "label": "FIC-101",
+            "tag": "FIC-101",
+            "kind": "controller"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {},
+            "provenance": [],
+            "id": "LSLL-201",
+            "type": "Instrument",
+            "label": "LSLL-201",
+            "tag": "LSLL-201",
+            "kind": "switch"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "variable": "flow",
+                "loop_type": "control",
+                "sensors": [
+                    "FT-101"
+                ],
+                "controllers": [
+                    "FIC-101"
+                ],
+                "final_elements": [
+                    "FV-101"
+                ],
+                "relays": []
+            },
+            "provenance": [],
+            "id": "LOOP:F-101",
+            "type": "ControlLoop",
+            "label": "F-101",
+            "kind": "control"
+        },
+        {
+            "sheets": [],
+            "confidence": 1.0,
+            "attributes": {
+                "loop_type": "interlock",
+                "sensors": [
+                    "LSLL-201"
+                ],
+                "controllers": [],
+                "final_elements": [
+                    "P-101"
+                ],
+                "description": "LSLL-201 stops P-101"
+            },
+            "provenance": [],
+            "id": "LOOP:S-101",
+            "type": "ControlLoop",
+            "label": "S-101",
+            "kind": "interlock"
+        }
+    ],
+    "edges": [
+        {
+            "id": "E1",
+            "source": "BOUNDARY:RAW WATER",
+            "target": "P01.L1.1",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E2",
+            "source": "P01.L1.1",
+            "target": "TK-100",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {
+                "line_number": "3\"-PW-001"
+            }
+        },
+        {
+            "id": "E3",
+            "source": "TK-100",
+            "target": "P01.L2.1",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E4",
+            "source": "P01.L2.1",
+            "target": "P-101",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E5",
+            "source": "P-101",
+            "target": "P01.L2.2",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E6",
+            "source": "P01.L2.2",
+            "target": "P01.V1",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E7",
+            "source": "P01.V1",
+            "target": "FT-101",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E8",
+            "source": "FT-101",
+            "target": "FV-101",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E9",
+            "source": "FV-101",
+            "target": "P01.L2.3",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E10",
+            "source": "P01.L2.3",
+            "target": "TK-200",
+            "type": "FLOWS_TO",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E11",
+            "source": "FT-101",
+            "target": "P01.L2.2",
+            "type": "MEASURES",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {
+                "inline": true
+            }
+        },
+        {
+            "id": "E12",
+            "source": "LSLL-201",
+            "target": "TK-100",
+            "type": "MEASURES",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {}
+        },
+        {
+            "id": "E13",
+            "source": "LSLL-201",
+            "target": "P-101",
+            "type": "TRIPS",
+            "confidence": 1.0,
+            "derived": false,
+            "attributes": {
+                "loop": "LOOP:S-101"
+            }
+        }
+    ],
+    "stats": {},
+    "issues": [
+        {
+            "severity": "warning",
+            "code": "unmatched_off_page",
+            "message": "test"
+        }
+    ]
+}

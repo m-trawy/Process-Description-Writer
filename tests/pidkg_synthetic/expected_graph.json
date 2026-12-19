@@ -1,0 +1,158 @@
+{
+ "meta": {
+  "source": "PID Knowledge Graph (pid-to-kg 0.1.0, graph.json)",
+  "plantId": "Mini plant",
+  "drawings": [
+   {
+    "drawing": "PID-1",
+    "title": "Mini",
+    "revision": "0"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "BL1",
+   "class": "BatteryLimit",
+   "name": "RAW WATER",
+   "role": "terminal"
+  },
+  {
+   "id": "FV101",
+   "class": "OperatedValve",
+   "tag": "FV-101",
+   "role": "control_valve",
+   "attributes": {
+    "fail_position": "FC"
+   }
+  },
+  {
+   "id": "P101",
+   "class": "CentrifugalPump",
+   "tag": "P-101",
+   "name": "TRANSFER PUMP",
+   "role": "pump",
+   "attributes": {
+    "driver": "VFD"
+   }
+  },
+  {
+   "id": "TK100",
+   "class": "Tank",
+   "tag": "TK-100",
+   "name": "RAW WATER TANK",
+   "role": "tank"
+  },
+  {
+   "id": "TK200",
+   "class": "Tank",
+   "tag": "TK-200",
+   "role": "tank"
+  },
+  {
+   "id": "FIC101",
+   "class": "Instrument",
+   "tag": "FIC-101",
+   "role": "instrument",
+   "attributes": {
+    "variable": "flow",
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "FT101",
+   "class": "Instrument",
+   "tag": "FT-101",
+   "role": "instrument",
+   "attributes": {
+    "variable": "flow",
+    "loop_key": "F-101",
+    "measures": "FV101"
+   }
+  },
+  {
+   "id": "LSLL201",
+   "class": "Instrument",
+   "tag": "LSLL-201",
+   "role": "instrument",
+   "attributes": {
+    "measures": "TK100"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "tag": "3\"-PW-001",
+   "from": {
+    "node": "BL1"
+   },
+   "to": {
+    "node": "TK100"
+   },
+   "fluidCode": "PW",
+   "id": "L01"
+  },
+  {
+   "tag": "3\"-PW-002",
+   "from": {
+    "node": "FV101"
+   },
+   "to": {
+    "node": "TK200"
+   },
+   "fluidCode": "PW",
+   "id": "L02"
+  },
+  {
+   "tag": "3\"-PW-002",
+   "from": {
+    "node": "P101"
+   },
+   "to": {
+    "node": "FV101"
+   },
+   "fluidCode": "PW",
+   "id": "L03"
+  },
+  {
+   "tag": "3\"-PW-002",
+   "from": {
+    "node": "TK100"
+   },
+   "to": {
+    "node": "P101"
+   },
+   "fluidCode": "PW",
+   "id": "L04"
+  }
+ ],
+ "loops": [
+  {
+   "id": "C1",
+   "tag": "FIC-101",
+   "variable": "F",
+   "measures": "FV101",
+   "actsOn": "FV101",
+   "type": "simple"
+  }
+ ],
+ "interlocks": [
+  {
+   "id": "S-101",
+   "initiators": [
+    "LSLL-201"
+   ],
+   "trips": [
+    "P-101"
+   ],
+   "description": "LSLL-201 stops P-101"
+  }
+ ],
+ "readerIssues": [
+  {
+   "severity": "warning",
+   "code": "unmatched_off_page",
+   "message": "test"
+  }
+ ]
+}

@@ -28,6 +28,7 @@ if a.analysis:
     tags = {n["tag"] for n in A["nodes"].values() if n.get("tag")}
     eq = {n["tag"] for n in A["nodes"].values() if n.get("tag") and n["role"] not in ("valve","control_valve","check","instrument","relief","offpage","terminal","unknown")}
     clean = re.sub(r"\[(HOLD|INF-[HM]|TBC)-[^\]]*\]", " ", body)
+    clean = re.sub(r"P&ID-?\s?\d+", " ", clean)          # drawing numbers are not tags
     found = set(re.findall(r"\b[A-Z]{1,4}-\d{2,4}[A-Z]?(?:/[A-Z])*\b", clean))
     def expand(t):
         m = re.match(r"^(.*\d)([A-Z])((?:/[A-Z])+)$", t)

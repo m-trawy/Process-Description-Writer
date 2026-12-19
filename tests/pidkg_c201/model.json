@@ -1,0 +1,1581 @@
+{
+  "schema_version": "0.1",
+  "project": "Example plant",
+  "title": "C-201 Depropanizer",
+  "profile": "isa-ansi-d",
+  "fluids": [
+    {
+      "id": "LPG",
+      "name": "Mixed C3/C4 LPG",
+      "phase": "liquid",
+      "hazards": [
+        "flammable",
+        "light-ends"
+      ]
+    },
+    {
+      "id": "OVHD",
+      "name": "Depropanizer overhead vapour",
+      "phase": "vapor",
+      "hazards": [
+        "flammable"
+      ]
+    },
+    {
+      "id": "C3",
+      "name": "Propane",
+      "phase": "liquid",
+      "hazards": [
+        "flammable",
+        "light-ends"
+      ]
+    },
+    {
+      "id": "C4",
+      "name": "Butanes",
+      "phase": "liquid",
+      "hazards": [
+        "flammable",
+        "light-ends"
+      ]
+    },
+    {
+      "id": "CW",
+      "name": "Cooling water",
+      "phase": "liquid",
+      "utility": true
+    },
+    {
+      "id": "LPS",
+      "name": "Low-pressure steam, 3.5 barg",
+      "phase": "steam",
+      "hazards": [
+        "hot"
+      ],
+      "utility": true
+    },
+    {
+      "id": "SC",
+      "name": "Steam condensate",
+      "phase": "condensate",
+      "hazards": [
+        "hot"
+      ],
+      "utility": true
+    }
+  ],
+  "sheets": [
+    {
+      "number": "P&ID-101",
+      "title": "C-201 Depropanizer column",
+      "revisions": [
+        {
+          "rev": "A",
+          "date": "2026-12-06",
+          "description": "Issued for review",
+          "by": "Claude"
+        }
+      ]
+    },
+    {
+      "number": "P&ID-102",
+      "title": "E-201 Overhead condenser, V-202 reflux drum and P-202A/B reflux pumps",
+      "revisions": [
+        {
+          "rev": "A",
+          "date": "2026-12-06",
+          "description": "Issued for review",
+          "by": "Claude"
+        }
+      ]
+    },
+    {
+      "number": "P&ID-103",
+      "title": "E-203 Reboiler and P-203A/B bottoms pumps",
+      "revisions": [
+        {
+          "rev": "A",
+          "date": "2026-12-06",
+          "description": "Issued for review",
+          "by": "Claude"
+        }
+      ]
+    }
+  ],
+  "equipment": [
+    {
+      "tag": "C-201",
+      "kind": "column",
+      "name": "Depropanizer",
+      "contents": "LPG",
+      "design_p_barg": 20,
+      "design_t_c": 120,
+      "material": "CS",
+      "size": "1.5 m ID x 24 m T/T, 30 trays",
+      "relief": "PSV-201",
+      "sheet": "P&ID-101",
+      "at": [
+        1650,
+        1230
+      ],
+      "box": [
+        380,
+        870
+      ],
+      "nozzles": [
+        {
+          "id": "overhead",
+          "size": 8
+        },
+        {
+          "id": "reflux",
+          "size": 3,
+          "side": "left",
+          "pos": 0.08,
+          "tray": 1
+        },
+        {
+          "id": "feed",
+          "size": 3,
+          "side": "left",
+          "pos": 0.25,
+          "tray": 15
+        },
+        {
+          "id": "bottoms",
+          "size": 6
+        },
+        {
+          "id": "reboiler-return",
+          "size": 8
+        },
+        {
+          "id": "N1",
+          "side": "up",
+          "pos": 0.85,
+          "service": "relief",
+          "size": 3
+        },
+        {
+          "id": "N2",
+          "side": "right",
+          "pos": 0.02,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "PT-201",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N3",
+          "side": "right",
+          "pos": 0.35,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "thermowell",
+              "tag": "TT-203"
+            }
+          ],
+          "tray": null
+        },
+        {
+          "id": "N4",
+          "side": "right",
+          "pos": 0.75,
+          "service": "recycle return",
+          "size": 2,
+          "tray": 30
+        },
+        {
+          "id": "N7",
+          "side": "right",
+          "pos": 0.12,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "PDT-205",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N8",
+          "side": "right",
+          "pos": 0.6,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "thermowell",
+              "tag": "TT-207"
+            }
+          ]
+        },
+        {
+          "id": "N9",
+          "side": "left",
+          "pos": 0.0,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "PT-214",
+              "root": "ball"
+            }
+          ]
+        }
+      ],
+      "basis": [
+        {
+          "rule": "SYS-01",
+          "reason": "Column sump level floats: liquid overflows by gravity to the E-203 kettle, whose overflow-side level LIC-204 holds the bottoms inventory (HX-02). LT-201 shows the sump level with high and low alarms"
+        }
+      ]
+    },
+    {
+      "tag": "E-201",
+      "kind": "condenser",
+      "name": "Depropanizer overhead condenser",
+      "contents": "OVHD",
+      "design_p_barg": 20,
+      "design_t_c": 120,
+      "material": "CS",
+      "size": "4.2 MW",
+      "relief": "via C-201",
+      "sheet": "P&ID-102",
+      "at": [
+        850,
+        740
+      ],
+      "box": [
+        420,
+        325
+      ],
+      "basis": [
+        {
+          "rule": "REL-01",
+          "reason": "Shell side has no isolation from C-201, so PSV-201 protects it"
+        }
+      ],
+      "nozzles": [
+        {
+          "id": "shell-in",
+          "size": 8
+        },
+        {
+          "id": "shell-out",
+          "size": 4
+        },
+        {
+          "id": "tube-in",
+          "size": 6,
+          "fluid": "CW"
+        },
+        {
+          "id": "tube-out",
+          "size": 6,
+          "fluid": "CW"
+        }
+      ],
+      "design_p2_barg": 10
+    },
+    {
+      "tag": "V-202",
+      "kind": "drum",
+      "name": "Reflux drum",
+      "contents": "C3",
+      "design_p_barg": 20,
+      "design_t_c": 80,
+      "material": "CS",
+      "size": "1.2 m ID x 3.6 m T/T",
+      "relief": "via C-201",
+      "sheet": "P&ID-102",
+      "at": [
+        1015,
+        1250
+      ],
+      "box": [
+        520,
+        298
+      ],
+      "nozzles": [
+        {
+          "id": "top",
+          "size": 4,
+          "side": "up",
+          "pos": 0.62
+        },
+        {
+          "id": "bottom",
+          "size": 4
+        },
+        {
+          "id": "N3",
+          "side": "up",
+          "pos": 0.9,
+          "service": "inlet",
+          "size": 4
+        },
+        {
+          "id": "N4",
+          "side": "down",
+          "pos": 0.4,
+          "service": "instrument",
+          "size": 2,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LSLL-209",
+              "root": "ball"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "E-203",
+      "kind": "reboiler",
+      "name": "Depropanizer reboiler",
+      "contents": "C4",
+      "design_p_barg": 20,
+      "design_t_c": 160,
+      "material": "CS",
+      "size": "5.0 MW",
+      "relief": "via C-201",
+      "sheet": "P&ID-103",
+      "at": [
+        1250,
+        900
+      ],
+      "box": [
+        500,
+        387
+      ],
+      "nozzles": [
+        {
+          "id": "feed",
+          "size": 6
+        },
+        {
+          "id": "vapour-out",
+          "size": 8
+        },
+        {
+          "id": "bottoms",
+          "size": 4
+        },
+        {
+          "id": "steam-in",
+          "size": 3,
+          "fluid": "LPS"
+        },
+        {
+          "id": "condensate-out",
+          "size": 1.5,
+          "fluid": "SC"
+        },
+        {
+          "id": "N3",
+          "side": "right",
+          "pos": 0.3,
+          "service": "instrument",
+          "size": 2,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LT-204",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N4",
+          "side": "right",
+          "pos": 0.7,
+          "service": "instrument",
+          "size": 2,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LSLL-211",
+              "root": "ball"
+            }
+          ]
+        },
+        {
+          "id": "N5",
+          "side": "up",
+          "pos": 0.6,
+          "service": "instrument",
+          "size": 1,
+          "items": [
+            {
+              "kind": "tap",
+              "tag": "LG-212",
+              "root": "ball"
+            }
+          ]
+        }
+      ],
+      "type": "kettle",
+      "design_p2_barg": 20,
+      "basis": [
+        {
+          "rule": "TR-07",
+          "reason": "Tube (steam) side designed for the shell's 20 barg, so a tube rupture cannot overpressure it; the condensate system downstream is a hold"
+        }
+      ]
+    }
+  ],
+  "assemblies": [
+    {
+      "use": "vessel_basics",
+      "equipment": "C-201",
+      "vent": {
+        "side": "up",
+        "pos": 0.15
+      },
+      "drain": {
+        "side": "down",
+        "pos": 0.85
+      }
+    },
+    {
+      "use": "level_bridle",
+      "equipment": "C-201",
+      "side": "left",
+      "top": "L1",
+      "bottom": "L2",
+      "top_pos": 0.62,
+      "bottom_pos": 0.98,
+      "lt": "LT-201",
+      "lg": "LG-201",
+      "spec": "A3A",
+      "service": "P",
+      "seq": "2070",
+      "layout": {
+        "start_dir": "left",
+        "end_dir": "right",
+        "via": [
+          [
+            1200,
+            null
+          ]
+        ],
+        "pin": {
+          "label": 130,
+          "LT-201": 375,
+          "LG-201": 445
+        }
+      }
+    },
+    {
+      "use": "vessel_basics",
+      "equipment": "E-201",
+      "vent": {
+        "side": "up",
+        "pos": 0.85
+      },
+      "drain": {
+        "side": "down",
+        "pos": 0.15
+      }
+    },
+    {
+      "use": "vessel_basics",
+      "equipment": "V-202",
+      "vent": {
+        "side": "up",
+        "pos": 0.0
+      },
+      "drain": {
+        "side": "down",
+        "pos": 0.1
+      }
+    },
+    {
+      "use": "level_bridle",
+      "equipment": "V-202",
+      "side": "right",
+      "top": "L1",
+      "bottom": "L2",
+      "top_pos": 0.05,
+      "bottom_pos": 0.95,
+      "lt": "LT-202",
+      "spec": "A3A",
+      "service": "P",
+      "seq": "2071",
+      "layout": {
+        "start_dir": "right",
+        "end_dir": "left",
+        "via": [
+          [
+            1630,
+            null
+          ]
+        ],
+        "pin": {
+          "LT-202": 420,
+          "LG-210": 650
+        },
+        "branch": {
+          "LT-202": "right"
+        }
+      },
+      "lg": "LG-210"
+    },
+    {
+      "use": "vessel_basics",
+      "equipment": "E-203",
+      "vent": {
+        "side": "up",
+        "pos": 0.95
+      },
+      "drain": {
+        "side": "down",
+        "pos": 0.75
+      }
+    },
+    {
+      "use": "pump_set",
+      "tags": [
+        "P-202A",
+        "P-202B"
+      ],
+      "name": "Reflux pump",
+      "contents": "C3",
+      "driver": "motor 15 kW",
+      "size": "35 m3/h @ 60 m",
+      "sheet": "P&ID-102",
+      "at": [
+        [
+          1405,
+          1950
+        ],
+        [
+          1715,
+          1950
+        ]
+      ],
+      "from": "V-202:bottom",
+      "to": "C-201:reflux",
+      "suction_nozzle": 3,
+      "discharge_nozzle": 2,
+      "suction": {
+        "seq": "2020",
+        "size": 4,
+        "service": "PL",
+        "spec": "A3A",
+        "layout": {
+          "via": [
+            [
+              null,
+              1580
+            ],
+            [
+              1535,
+              null
+            ]
+          ],
+          "pin": {
+            "P-202A-S": 300
+          }
+        }
+      },
+      "suction_branches": [
+        {
+          "seq": "2021",
+          "size": 4,
+          "service": "PL",
+          "spec": "A3A"
+        }
+      ],
+      "discharge": {
+        "seq": "2030",
+        "size": 3,
+        "service": "PL",
+        "spec": "A3A",
+        "layout": {
+          "via": [
+            [
+              null,
+              1500
+            ]
+          ],
+          "end": [
+            2560,
+            1500
+          ],
+          "end_dir": "right",
+          "pin": {
+            "T-PROD": 470,
+            "FV-202": 900,
+            "PI-202B": 180.0
+          }
+        },
+        "continued": {
+          "start": [
+            200,
+            null
+          ],
+          "start_dir": "right"
+        },
+        "items": [
+          {
+            "kind": "tee",
+            "id": "T-PROD"
+          },
+          {
+            "use": "orifice_run",
+            "fe": "FE-202"
+          },
+          {
+            "use": "cv_station",
+            "tag": "FV-202",
+            "fail": "FO",
+            "size": 2,
+            "basis": [
+              {
+                "reason": "Fail open keeps reflux on the column on air failure, so the column does not lose its overhead control"
+              }
+            ]
+          }
+        ]
+      },
+      "discharge_branches": [
+        {
+          "seq": "2031",
+          "size": 3,
+          "service": "PL",
+          "spec": "A3A",
+          "layout": {
+            "pin": {
+              "label": 110
+            }
+          }
+        }
+      ],
+      "seal_plan": "API 682 Plan 11/52"
+    },
+    {
+      "use": "pump_set",
+      "tags": [
+        "P-203A",
+        "P-203B"
+      ],
+      "name": "Bottoms pump",
+      "contents": "C4",
+      "driver": "motor 11 kW",
+      "size": "25 m3/h @ 50 m",
+      "min_flow_risk": true,
+      "sheet": "P&ID-103",
+      "at": [
+        [
+          1660,
+          1950
+        ],
+        [
+          1960,
+          1950
+        ]
+      ],
+      "from": "E-203:bottoms",
+      "to": "bl:Butane product to storage",
+      "suction_nozzle": 3,
+      "discharge_nozzle": 2,
+      "suction": {
+        "seq": "2080",
+        "size": 4,
+        "service": "PL",
+        "spec": "A3A",
+        "layout": {
+          "via": [
+            [
+              null,
+              1600
+            ],
+            [
+              1760,
+              null
+            ]
+          ],
+          "pin": {
+            "label": 330,
+            "P-203A-S": 580
+          }
+        }
+      },
+      "suction_branches": [
+        {
+          "seq": "2081",
+          "size": 4,
+          "service": "PL",
+          "spec": "A3A",
+          "layout": {
+            "pin": {
+              "label": 190
+            }
+          }
+        }
+      ],
+      "discharge": {
+        "seq": "2090",
+        "size": 3,
+        "service": "PL",
+        "spec": "A3A",
+        "layout": {
+          "via": [
+            [
+              null,
+              1225
+            ]
+          ],
+          "end": [
+            2585,
+            1225
+          ],
+          "end_dir": "right",
+          "flip": "horizontal",
+          "pin": {
+            "P-203B-MF": 600,
+            "LV-204-T1": 640,
+            "SP-2090": 420
+          }
+        },
+        "items": [
+          {
+            "use": "sample_point",
+            "id": "SP-2090"
+          },
+          {
+            "use": "cv_station",
+            "tag": "LV-204",
+            "fail": "FC",
+            "size": 2,
+            "basis": [
+              {
+                "reason": "Fail closed holds the kettle inventory; the reboiler bundle stays covered and the bottoms pumps keep suction"
+              }
+            ]
+          },
+          {
+            "use": "battery_limit"
+          }
+        ]
+      },
+      "discharge_branches": [
+        {
+          "seq": "2091",
+          "size": 3,
+          "service": "PL",
+          "spec": "A3A",
+          "layout": {
+            "pin": {
+              "PI-203A": 190,
+              "label": 250
+            }
+          }
+        }
+      ],
+      "min_flow": {
+        "to": "C-201:N4",
+        "seq": "2095",
+        "size": 2,
+        "ro": "RO-203",
+        "layout": {
+          "via": [
+            [
+              null,
+              950
+            ]
+          ],
+          "end": [
+            2560,
+            950
+          ],
+          "end_dir": "right",
+          "pin": {
+            "RO-203": 150
+          }
+        },
+        "continued": {
+          "start": [
+            2560,
+            null
+          ],
+          "start_dir": "left"
+        }
+      },
+      "seal_plan": "API 682 Plan 11/52"
+    }
+  ],
+  "lines": [
+    {
+      "seq": "2001",
+      "size": 3,
+      "service": "PL",
+      "spec": "A3A",
+      "fluid": "LPG",
+      "from": "bl:LPG feed from storage",
+      "to": "C-201:feed",
+      "layout": {
+        "start": [
+          200,
+          null
+        ],
+        "start_dir": "right",
+        "pin": {
+          "FE-201": 380,
+          "FV-201-T1": 520,
+          "FV-201": 720,
+          "FV-201-T2": 920
+        },
+        "flip": true
+      },
+      "items": [
+        {
+          "use": "battery_limit"
+        },
+        {
+          "use": "orifice_run",
+          "fe": "FE-201"
+        },
+        {
+          "use": "cv_station",
+          "tag": "FV-201",
+          "fail": "FC",
+          "size": 2,
+          "basis": [
+            {
+              "reason": "Fail closed stops feed to the column on air failure"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "seq": "2010",
+      "size": 8,
+      "service": "PG",
+      "spec": "A3A",
+      "insulation": "IH",
+      "fluid": "OVHD",
+      "from": "C-201:overhead",
+      "to": "E-201:shell-in",
+      "layout": {
+        "via": [
+          [
+            null,
+            480
+          ]
+        ],
+        "end": [
+          2560,
+          480
+        ],
+        "end_dir": "right"
+      },
+      "continued": {
+        "start": [
+          200,
+          480
+        ],
+        "start_dir": "right"
+      },
+      "sheet_break": "start",
+      "items": [
+        {
+          "kind": "thermowell",
+          "tag": "TI-206"
+        },
+        {
+          "kind": "tee",
+          "id": "T-HVB"
+        }
+      ]
+    },
+    {
+      "seq": "2011",
+      "size": 4,
+      "service": "PL",
+      "spec": "A3A",
+      "fluid": "C3",
+      "from": "E-201:shell-out",
+      "to": "V-202:top",
+      "notes": [
+        "Condensate enters V-202 below the liquid level (dip pipe), as the hot vapour bypass needs"
+      ]
+    },
+    {
+      "seq": "2040",
+      "size": 2,
+      "service": "PL",
+      "spec": "A3A",
+      "fluid": "C3",
+      "from": "tee:T-PROD",
+      "to": "bl:Propane product to storage",
+      "layout": {
+        "via": [
+          [
+            null,
+            1100
+          ]
+        ],
+        "end": [
+          2585,
+          1100
+        ],
+        "end_dir": "right",
+        "pin": {
+          "LV-202-T1": 480,
+          "LV-202": 700
+        },
+        "flip": true
+      },
+      "items": [
+        {
+          "use": "sample_point"
+        },
+        {
+          "use": "cv_station",
+          "tag": "LV-202",
+          "fail": "FC",
+          "basis": [
+            {
+              "reason": "Fail closed holds the reflux drum inventory for the reflux pumps"
+            }
+          ]
+        },
+        {
+          "use": "battery_limit"
+        }
+      ]
+    },
+    {
+      "seq": "2050",
+      "size": 6,
+      "service": "PL",
+      "spec": "A3A",
+      "insulation": "IH",
+      "fluid": "C4",
+      "from": "C-201:bottoms",
+      "to": "E-203:feed",
+      "layout": {
+        "via": [
+          [
+            null,
+            1900
+          ]
+        ],
+        "end": [
+          2560,
+          1900
+        ],
+        "end_dir": "right"
+      },
+      "continued": {
+        "start": [
+          200,
+          1250
+        ],
+        "start_dir": "right"
+      },
+      "notes": [
+        "No valves between C-201 and E-203: gravity flow, and C-201 relief covers the reboiler shell"
+      ],
+      "items": []
+    },
+    {
+      "seq": "2051",
+      "size": 8,
+      "service": "PG",
+      "spec": "A3A",
+      "insulation": "IH",
+      "fluid": "C4",
+      "from": "E-203:vapour-out",
+      "to": "C-201:reboiler-return",
+      "layout": {
+        "via": [
+          [
+            null,
+            500
+          ]
+        ],
+        "end": [
+          200,
+          500
+        ],
+        "end_dir": "left"
+      },
+      "continued": {
+        "start": [
+          2560,
+          null
+        ],
+        "start_dir": "left"
+      }
+    },
+    {
+      "seq": "2060",
+      "size": 3,
+      "service": "FL",
+      "spec": "A3A",
+      "fluid": "OVHD",
+      "from": "C-201:N1",
+      "to": "utility:Flare header",
+      "layout": {
+        "end": [
+          2560,
+          680
+        ],
+        "end_dir": "right",
+        "pin": {
+          "PSV-201": 190
+        }
+      },
+      "items": [
+        {
+          "use": "psv_station",
+          "tag": "PSV-201",
+          "set_pressure_barg": 20,
+          "outlet_size": 4
+        }
+      ]
+    },
+    {
+      "seq": "4001",
+      "size": 6,
+      "service": "CWS",
+      "spec": "W1A",
+      "fluid": "CW",
+      "from": "utility:Cooling water supply",
+      "to": "E-201:tube-in",
+      "layout": {
+        "start": [
+          200,
+          null
+        ],
+        "start_dir": "right",
+        "pin": {
+          "V-CWS": 215,
+          "label": 330
+        }
+      },
+      "items": [
+        {
+          "kind": "valve",
+          "type": "butterfly",
+          "role": "block",
+          "id": "V-CWS"
+        }
+      ]
+    },
+    {
+      "seq": "4002",
+      "size": 6,
+      "service": "CWR",
+      "spec": "W1A",
+      "fluid": "CW",
+      "from": "E-201:tube-out",
+      "to": "utility:Cooling water return",
+      "layout": {
+        "end": [
+          200,
+          null
+        ],
+        "end_dir": "left"
+      },
+      "items": [
+        {
+          "kind": "thermowell",
+          "tag": "TI-215"
+        },
+        {
+          "kind": "tee",
+          "id": "T-CWR"
+        },
+        {
+          "kind": "valve",
+          "type": "butterfly",
+          "role": "block"
+        }
+      ]
+    },
+    {
+      "seq": "5001",
+      "size": 3,
+      "service": "LS",
+      "spec": "S1A",
+      "insulation": "IP",
+      "fluid": "LPS",
+      "from": "utility:LP steam header",
+      "to": "E-203:steam-in",
+      "layout": {
+        "start": [
+          200,
+          null
+        ],
+        "start_dir": "right"
+      },
+      "items": [
+        {
+          "kind": "valve",
+          "type": "gate",
+          "role": "block"
+        },
+        {
+          "kind": "control_valve",
+          "tag": "XV-213",
+          "type": "ball",
+          "fail": "FC",
+          "sis": true,
+          "basis": [
+            {
+              "rule": "CV-02",
+              "reason": "On/off SIS trip valve; tested and maintained at shutdown, so no block valves or bypass"
+            },
+            {
+              "rule": "CV-03",
+              "reason": "Trip valve with no block valves; the steam line is drained at the trap station downstream"
+            }
+          ]
+        },
+        {
+          "use": "orifice_run",
+          "fe": "FE-203"
+        },
+        {
+          "use": "cv_station",
+          "tag": "FV-203",
+          "fail": "FC",
+          "size": 2
+        }
+      ]
+    },
+    {
+      "seq": "5002",
+      "size": 1.5,
+      "service": "SC",
+      "spec": "S1A",
+      "insulation": "IP",
+      "fluid": "SC",
+      "from": "E-203:condensate-out",
+      "to": "utility:LP condensate return",
+      "layout": {
+        "via": [
+          [
+            null,
+            1150
+          ]
+        ],
+        "end": [
+          200,
+          1150
+        ],
+        "end_dir": "left"
+      },
+      "items": [
+        {
+          "use": "trap_station"
+        }
+      ]
+    },
+    {
+      "seq": "2012",
+      "size": 4,
+      "service": "PG",
+      "spec": "A3A",
+      "insulation": "IH",
+      "fluid": "OVHD",
+      "from": "tee:T-HVB",
+      "to": "V-202:N3",
+      "items": [
+        {
+          "use": "cv_station",
+          "tag": "PV-201",
+          "fail": "FC",
+          "size": 3,
+          "basis": [
+            {
+              "reason": "Fail closed sends all vapour through the condenser, so pressure falls on air failure and the relief valve is not challenged"
+            }
+          ],
+          "bypass_layout": {
+            "start_dir": "right",
+            "via": [
+              [
+                1250,
+                null
+              ]
+            ],
+            "end_dir": "left"
+          }
+        }
+      ],
+      "layout": {
+        "start_dir": "up",
+        "via": [
+          [
+            null,
+            400
+          ],
+          [
+            1110,
+            null
+          ]
+        ],
+        "end_dir": "down",
+        "flip": true,
+        "pin": {
+          "PV-201-T1": 500,
+          "PV-201-T2": 1170
+        }
+      }
+    },
+    {
+      "seq": "4003",
+      "size": 1,
+      "service": "CWR",
+      "spec": "W1A",
+      "fluid": "CW",
+      "from": "tee:T-CWR",
+      "to": "open:Safe location",
+      "items": [
+        {
+          "use": "psv_station",
+          "tag": "PSV-202",
+          "set_pressure_barg": 10
+        }
+      ],
+      "notes": [
+        "PSV-202 covers thermal expansion and E-201 tube rupture (20 barg process into the 10 barg cooling water side); discharge to a safe location"
+      ],
+      "layout": {
+        "end": [
+          640,
+          560
+        ],
+        "end_dir": "up"
+      }
+    }
+  ],
+  "instruments": [
+    {
+      "tag": "FIC-201",
+      "location": "dcs",
+      "at": [
+        760,
+        1450
+      ]
+    },
+    {
+      "tag": "PT-201",
+      "location": "field",
+      "alarms": []
+    },
+    {
+      "tag": "TT-203",
+      "location": "field"
+    },
+    {
+      "tag": "TIC-203",
+      "location": "dcs",
+      "at": [
+        2150,
+        1120
+      ]
+    },
+    {
+      "tag": "FIC-202",
+      "location": "dcs",
+      "at": [
+        2050,
+        1340
+      ]
+    },
+    {
+      "tag": "LIC-202",
+      "location": "dcs",
+      "alarms": [
+        "H",
+        "L"
+      ],
+      "at": [
+        1734,
+        1120
+      ]
+    },
+    {
+      "tag": "FIC-203",
+      "location": "dcs",
+      "at": [
+        700,
+        720
+      ]
+    },
+    {
+      "tag": "PIC-201",
+      "location": "dcs",
+      "alarms": [
+        "H",
+        "L"
+      ],
+      "at": [
+        1879,
+        866
+      ]
+    },
+    {
+      "tag": "PDT-205",
+      "location": "field",
+      "note": "Across trays 1 to 30"
+    },
+    {
+      "tag": "TI-206",
+      "location": "field"
+    },
+    {
+      "tag": "TT-207",
+      "location": "field"
+    },
+    {
+      "tag": "TIC-207",
+      "location": "dcs",
+      "at": [
+        1963,
+        1288
+      ]
+    },
+    {
+      "tag": "LSLL-209",
+      "location": "sis",
+      "sis": true
+    },
+    {
+      "tag": "LG-210",
+      "location": "field"
+    },
+    {
+      "tag": "LIC-204",
+      "location": "dcs",
+      "alarms": [
+        "H",
+        "L"
+      ],
+      "at": [
+        2202,
+        1420
+      ]
+    },
+    {
+      "tag": "LSLL-211",
+      "location": "sis",
+      "sis": true
+    },
+    {
+      "tag": "LG-212",
+      "location": "field"
+    },
+    {
+      "tag": "PT-214",
+      "location": "sis",
+      "sis": true
+    },
+    {
+      "tag": "TI-215",
+      "location": "field"
+    },
+    {
+      "tag": "LT-201",
+      "location": "field",
+      "alarms": [
+        "H",
+        "L"
+      ]
+    },
+    {
+      "tag": "LT-204",
+      "location": "field"
+    }
+  ],
+  "loops": [
+    {
+      "id": "F-201",
+      "measurement": "FT-201",
+      "controller": "FIC-201",
+      "final": [
+        "FV-201"
+      ]
+    },
+    {
+      "id": "T-203",
+      "kind": "cascade",
+      "measurement": "TT-203",
+      "controller": "TIC-203",
+      "final": [
+        "FIC-202"
+      ],
+      "offpage": {
+        "TIC-203": [
+          2400,
+          1120
+        ],
+        "FIC-202": [
+          2320,
+          1340
+        ]
+      }
+    },
+    {
+      "id": "F-202",
+      "kind": "cascade",
+      "measurement": "FT-202",
+      "controller": "FIC-202",
+      "final": [
+        "FV-202"
+      ],
+      "master": "T-203"
+    },
+    {
+      "id": "L-202",
+      "measurement": "LT-202",
+      "controller": "LIC-202",
+      "final": [
+        "LV-202"
+      ]
+    },
+    {
+      "id": "F-203",
+      "measurement": "FT-203",
+      "controller": "FIC-203",
+      "final": [
+        "FV-203"
+      ],
+      "kind": "cascade",
+      "master": "T-207"
+    },
+    {
+      "id": "P-201",
+      "measurement": "PT-201",
+      "controller": "PIC-201",
+      "final": [
+        "PV-201"
+      ],
+      "note": "Column pressure by hot vapour bypass (COL-01)",
+      "offpage": {
+        "PV-201": [
+          1420,
+          842
+        ],
+        "PIC-201": [
+          2049,
+          866
+        ]
+      }
+    },
+    {
+      "id": "L-204",
+      "measurement": "LT-204",
+      "controller": "LIC-204",
+      "final": [
+        "LV-204"
+      ]
+    },
+    {
+      "id": "T-207",
+      "kind": "cascade",
+      "measurement": "TT-207",
+      "controller": "TIC-207",
+      "final": [
+        "FIC-203"
+      ],
+      "offpage": {
+        "TIC-207": [
+          2133,
+          1288
+        ],
+        "FIC-203": [
+          872,
+          720
+        ]
+      }
+    }
+  ],
+  "notes": [
+    "HPV and LPD per piping specification.",
+    "V-202 elevation set by the reflux pump NPSH; vortex breakers on the V-202 and E-203 pump suction nozzles."
+  ],
+  "holds": [
+    "PSV-201 set pressure and size pending relief study.",
+    "Reflux pump minimum flow to be confirmed with vendor.",
+    "Hot vapour bypass PV-201 and line 2012 sizing pending column pressure control study.",
+    "E-203 condensate handling (trap station or level-controlled condensate pot, HX-03) to be confirmed with the steam duty turndown.",
+    "V-202 water boot (VSL-04): confirm the LPG feed is dried upstream.",
+    "Non-condensable vent from V-202 to flare (HX-04): confirm need from the feed analysis.",
+    "Safety trips I-201, I-202 and I-203 are proposals for the safety review; SIL by LOPA."
+  ],
+  "interlocks": [
+    {
+      "id": "I-201",
+      "causes": [
+        "LSLL-209"
+      ],
+      "effects": [
+        "P-202A",
+        "P-202B"
+      ],
+      "sis": true,
+      "note": "Low-low level in V-202 stops the reflux pumps",
+      "at": [
+        1340,
+        1470
+      ]
+    },
+    {
+      "id": "I-202",
+      "causes": [
+        "LSLL-211"
+      ],
+      "effects": [
+        "P-203A",
+        "P-203B"
+      ],
+      "sis": true,
+      "note": "Low-low level in E-203 stops the bottoms pumps"
+    },
+    {
+      "id": "I-203",
+      "causes": [
+        "PT-214"
+      ],
+      "effects": [
+        "XV-213"
+      ],
+      "sis": true,
+      "note": "High-high column pressure closes the reboiler steam",
+      "at": [
+        1250,
+        860
+      ],
+      "offpage": {
+        "I-203": [
+          1000,
+          860
+        ],
+        "XV-213": [
+          300,
+          720
+        ]
+      }
+    }
+  ]
+}

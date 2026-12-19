@@ -568,7 +568,7 @@ def find_path(E, s, t, banned):
 
 
 def write_md(r, nodes, path):
-    L = [f"# Graph analysis - {r['meta'].get('unit', '')}", ""]
+    L = [f"# Graph analysis - {r['meta'].get('unit') or r['meta'].get('plantId', '')}", ""]
     L.append("## Findings (fix in the model or raise as HOLD)")
     L += [f"- **{f['type']}**: {json.dumps({k: v for k, v in f.items() if k != 'type'})}" for f in r["findings"]] or ["- none"]
     L += ["", "## Battery limits"]

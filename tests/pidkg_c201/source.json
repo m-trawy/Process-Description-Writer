@@ -1,0 +1,563 @@
+{
+ "meta": {
+  "title": "Process Description",
+  "unit": "C-201 Depropanizer",
+  "project": "Example plant",
+  "docNo": "TBA",
+  "rev": "A",
+  "date": "2026-12-19",
+  "stage": "BAS",
+  "purpose": "Issued for Review",
+  "client": "TBA",
+  "style": "classic"
+ },
+ "revisions": [
+  {
+   "rev": "A",
+   "date": "2026-12-19",
+   "description": "Issued for Review",
+   "prepared": "Claude",
+   "checked": "",
+   "approved": ""
+  }
+ ],
+ "history": [
+  {
+   "rev": "A",
+   "change": "First issue. Generated from a machine-read PID Knowledge Graph of P&ID-101, P&ID-102 and P&ID-103 (rev A)<<; open points collected in Annex A>>."
+  }
+ ],
+ "blocks": [
+  {
+   "type": "h1",
+   "text": "Introduction"
+  },
+  {
+   "type": "p",
+   "text": "This document describes the C-201 Depropanizer unit. The unit receives LPG feed from storage and separates it in the Depropanizer (C-201) into a propane product, taken from the column overhead system, and a butane product, taken from the column bottoms system. Both products are sent to storage.[[ Taking the propane overhead leaves the butanes in the bottoms, so that each leaves the unit as a separate product.]]"
+  },
+  {
+   "type": "p",
+   "text": "The unit consists of the Depropanizer (C-201), the Depropanizer Overhead Condenser (E-201), the Reflux Drum (V-202), the Reflux Pumps (P-202A/B), the Depropanizer Reboiler (E-203) and the Bottoms Pumps (P-203A/B).<< The licensor or technology basis of the unit {HOLD: licensor / technology basis, if any | Project}.>>"
+  },
+  {
+   "type": "h2",
+   "text": "Scope and battery limits"
+  },
+  {
+   "type": "p",
+   "text": "The scope covers the equipment shown on P&ID-101, P&ID-102 and P&ID-103. The streams crossing the battery limit are listed in Table 1.<< Upstream and downstream unit numbers {HOLD#bl: unit numbers and battery-limit conditions (pressure, temperature) of the LPG storage, product storage, flare and utility systems | Process}.>>"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Stream",
+    "From / to",
+    "Type"
+   ],
+   "rows": [
+    [
+     "LPG feed",
+     "From storage, to C-201 (P&ID-101)",
+     "Feed"
+    ],
+    [
+     "Propane product",
+     "From the Reflux Pumps (P-202A/B), to storage (P&ID-102)",
+     "Product"
+    ],
+    [
+     "Butane product",
+     "From the Bottoms Pumps (P-203A/B), to storage (P&ID-103)",
+     "Product"
+    ],
+    [
+     "Relief discharge",
+     "From PSV-201 on C-201, to the flare header (P&ID-101)",
+     "Relief (intermittent)"
+    ],
+    [
+     "Cooling water supply / return",
+     "To and from E-201 (P&ID-102)",
+     "Utility"
+    ],
+    [
+     "LP steam / LP condensate",
+     "Steam to E-203, condensate to the LP condensate return (P&ID-103)",
+     "Utility"
+    ]
+   ],
+   "widths": [
+    26,
+    52,
+    22
+   ],
+   "caption": "Table 1 - Battery-limit streams"
+  },
+  {
+   "type": "h2",
+   "text": "Reference documents"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "P&ID-101, C-201 Depropanizer Column, rev A",
+    "P&ID-102, E-201 Overhead Condenser, V-202 Reflux Drum and P-202A/B Reflux Pumps, rev A",
+    "P&ID-103, E-203 Reboiler and P-203A/B Bottoms Pumps, rev A",
+    "<<Process flow diagram, heat and material balance, equipment data sheets, line list and instrument index {HOLD#refdocs: PFD, H&MB, data sheets, line list and instrument index numbers - not available for this revision | Project}>>"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "This process description was generated from a PID Knowledge Graph, a machine reading of the three P&ID sheets listed above. The P&IDs are conceptual drawings marked NOT FOR CONSTRUCTION.<< Every statement taken from them must be verified against the issued drawings before this document is used as a design basis {HOLD#basis: verification of the machine-read drawing data against issued P&IDs; drawings are conceptual and NOT FOR CONSTRUCTION | Process}.>>"
+  },
+  {
+   "type": "h2",
+   "text": "Abbreviations"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Abbreviation",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "CS",
+     "Carbon steel"
+    ],
+    [
+     "FC / FO",
+     "Fail closed / fail open (control valve position on loss of signal or air)"
+    ],
+    [
+     "<<H&MB>>",
+     "Heat and material balance"
+    ],
+    [
+     "ID",
+     "Inside diameter"
+    ],
+    [
+     "LP",
+     "Low pressure"
+    ],
+    [
+     "LPG",
+     "Liquefied petroleum gas"
+    ],
+    [
+     "P&ID",
+     "Piping and instrumentation diagram"
+    ],
+    [
+     "<<PFD>>",
+     "Process flow diagram"
+    ],
+    [
+     "PSV",
+     "Pressure safety valve"
+    ],
+    [
+     "T/T",
+     "Tangent to tangent"
+    ],
+    [
+     "<<HOLD / TBC / INF>>",
+     "Open point / to be confirmed / inferred statement (see Annex A)"
+    ]
+   ],
+   "widths": [
+    25,
+    75
+   ]
+  },
+  {
+   "type": "h1",
+   "text": "Design basis summary"
+  },
+  {
+   "type": "p",
+   "text": "The P&IDs give the mechanical design data of the column and the set pressure of its relief valve (Table 2). They do not give a process design basis.<< Design capacity, turndown, on-stream hours and design cases {HOLD#cap: design and normal capacity, turndown, on-stream hours and design cases | Process}. Feed composition and battery-limit conditions {HOLD#feed: LPG feed composition, temperature and pressure at the battery limit | Process}. Propane and butane product specifications {HOLD#spec: propane and butane product specifications (e.g. butane in propane, propane in butane) | Process}.>>"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Parameter",
+    "Value",
+    "Basis"
+   ],
+   "rows": [
+    [
+     "C-201 size",
+     "1.5 m ID x 24 m T/T, 30 trays",
+     "P&ID-101"
+    ],
+    [
+     "C-201 design pressure / temperature",
+     "20 barg / 120 °C",
+     "P&ID-101"
+    ],
+    [
+     "C-201 material",
+     "CS",
+     "P&ID-101"
+    ],
+    [
+     "PSV-201 set pressure",
+     "20 barg",
+     "P&ID-101"
+    ],
+    [
+     "<<Column operating pressure and temperatures>>",
+     "<<{HOLD#opcond: C-201 operating pressure, top and bottom temperatures | Process}>>",
+     "-"
+    ],
+    [
+     "<<Design feed rate>>",
+     "<<{@cap}>>",
+     "-"
+    ]
+   ],
+   "widths": [
+    40,
+    35,
+    25
+   ],
+   "caption": "Table 2 - Design data stated on the P&IDs"
+  },
+  {
+   "type": "h1",
+   "text": "Process principles",
+   "x": true
+  },
+  {
+   "type": "p",
+   "text": "[[No chemical reaction takes place in the unit. The separation is by distillation and relies on the difference in volatility between propane and the butanes: propane is the more volatile component and concentrates in the vapour rising up the column, while the butanes concentrate in the liquid flowing down. The reboiler generates the stripping vapour at the bottom of the column, and the condensed overhead returned as reflux provides the liquid that washes butanes out of the rising vapour.]]",
+   "x": true
+  },
+  {
+   "type": "p",
+   "text": "[[The column operates at elevated pressure so that the overhead propane can be condensed against cooling water.]]<<[[ {HOLD: key components, separation specification and operating pressure basis | Process}]]>>",
+   "x": true
+  },
+  {
+   "type": "h1",
+   "text": "Process description"
+  },
+  {
+   "type": "h2",
+   "text": "Feed and depropanizer column",
+   "ref": "P&ID-101"
+  },
+  {
+   "type": "p",
+   "text": "This section feeds the LPG to the column and carries out the propane-butane separation. It is shown on P&ID-101."
+  },
+  {
+   "type": "p",
+   "text": "LPG feed from storage enters the unit through a spectacle blind and is fed to the Depropanizer (C-201) on flow control. FIC-201 measures the feed flow with a flow element upstream of the control valve and acts on the feed control valve FV-201 (pneumatic, fail closed). FV-201 has isolation valves and a manual bypass with a normally closed globe valve.[[ The spectacle blind gives positive isolation of the unit from the feed system.]]<<[[ The feed rate set by FIC-201 is the unit throughput {INF-M#tput: FIC-201 on the feed sets the unit throughput || FIC-201 is the most upstream flow controller and no level controller resets it; analyzer inference INF-27}.]]>><< Feed tray location and feed condition {HOLD: feed tray location and feed thermal condition (liquid or partly vaporised) | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The Depropanizer (C-201) is a trayed column, 1.5 m ID x 24 m T/T with 30 trays, designed for 20 barg / 120 °C and built in carbon steel. Overhead vapour leaves the top of the column to the Depropanizer Overhead Condenser (E-201), described in Section 4.2. Liquid from the bottom of the column flows to the Depropanizer Reboiler (E-203), and the vapour from E-203 returns to the column (Section 4.3). Reflux from the Reflux Pumps (P-202A/B) and a return line from the Bottoms Pumps (P-203A/B) also enter the column.[[ In the column propane is stripped out of the descending liquid by the reboiler vapour and the butanes are washed out of the rising vapour by the reflux.]]<< Tray type and the locations of the reflux and return nozzles {HOLD: tray type and nozzle locations | Mechanical}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The column level is measured on a level bridle with a level transmitter and a level gauge. LIC-201 holds the level by adjusting the butane product flow through LV-201 on P&ID-103 (Section 4.3). A temperature transmitter on the column feeds TIC-203, whose output is the remote set point of the reflux flow controller FIC-202 on P&ID-102 (Section 4.2). The column pressure is measured by a pressure transmitter with a high-pressure alarm.<< The location of the controlling temperature on the column {HOLD: tray location of the TIC-203 temperature measurement | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The column is protected against overpressure by PSV-201, set at 20 barg, which discharges to the flare header (Section 7)."
+  },
+  {
+   "type": "h2",
+   "text": "Overhead condensing and reflux",
+   "ref": "P&ID-102"
+  },
+  {
+   "type": "p",
+   "text": "This section condenses the column overhead, returns part of it to the column as reflux and sends the rest to storage as propane product. It is shown on P&ID-102."
+  },
+  {
+   "type": "p",
+   "text": "Overhead vapour from C-201 is condensed in the Depropanizer Overhead Condenser (E-201) against cooling water, which is supplied from and returned to the cooling water system. The condensate flows to the Reflux Drum (V-202).<<[[ No vent or vapour outlet is shown on V-202, which indicates that E-201 is a total condenser {INF-M#total: E-201 is a total condenser and V-202 holds liquid only || No vapour or vent line leaves V-202 on P&ID-102; a vent or pressure-control line may simply not be drawn}.]]>><< Condenser duty and drum operating conditions {HOLD: E-201 duty, cooling water flow and temperatures, V-202 operating pressure and temperature | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The level in V-202 is measured on a level bridle by a level transmitter and controlled by LIC-202.[[ The drum gives the reflux and product pumps a steady suction and absorbs changes in the overhead flow.]]<< Drum size and hold-up {HOLD: V-202 size and liquid hold-up | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The Reflux Pumps (P-202A/B) take suction from V-202 through a common suction header. P-202B is marked as the spare on P&ID-102, so one pump operates and the other is on standby. Each pump has a suction block valve, a temporary strainer, a discharge check valve, a discharge block valve and a local pressure gauge.<< Pump rated capacity and head {HOLD: P-202A/B rated flow and differential head | Mechanical}.>> The discharges join in a common header, which splits into two streams:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "**Reflux** returns to C-201 on flow control. FIC-202 acts on FV-202 (pneumatic, fail open), and its set point is reset by TIC-203 on the column temperature (temperature-to-flow cascade, TIC-203 → FIC-202). FV-202 has isolation valves and a manual bypass with a normally closed globe valve.[[ The reflux provides the liquid needed to keep butanes out of the overhead product{INF-H: The stream from P-202A/B to C-201 is the column reflux || Overhead condenser → drum → pump split between column and product line (motif M10); converter and analyzer reported it as a recycle (INF-12, INF-13)}.]]<< Reflux rate or reflux ratio {HOLD: design reflux rate / reflux ratio | Process}.>>",
+    "**Propane product** is sent to storage under the level control of V-202. LIC-202 acts on LV-202 (pneumatic, fail closed). LV-202 has isolation valves, a manual bypass with a normally closed globe valve and a spectacle blind at the battery limit."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "<<No minimum-flow line is shown for P-202A/B {HOLD: minimum-flow protection of P-202A/B | Process}.>>",
+   "gap": true
+  },
+  {
+   "type": "h2",
+   "text": "Reboiler and bottoms product",
+   "ref": "P&ID-103"
+  },
+  {
+   "type": "p",
+   "text": "This section supplies the heat for the separation and sends the bottoms to storage as butane product. It is shown on P&ID-103."
+  },
+  {
+   "type": "p",
+   "text": "Liquid from the bottom of C-201 flows to the Depropanizer Reboiler (E-203), where it is heated by LP steam from the LP steam header. The vapour generated returns to the column.[[ This vapour is the stripping vapour that drives propane up the column{INF-H: The vapour line from E-203 back to C-201 is the reboiler vapour return || Column bottom → exchanger on steam → vapour line back to the column (motif M11); analyzer reported it as a recycle (INF-11)}.]] The liquid leaving E-203 flows to the Bottoms Pumps (P-203A/B).<<[[ A reboiler with a separate vapour return to the column and a liquid outlet to the bottoms pumps is a kettle-type reboiler {INF-M#kettle: E-203 is a kettle-type reboiler and the bottoms product is drawn from its liquid outlet || Separate vapour return to C-201 and liquid outlet to P-203A/B on P&ID-103; reboiler type is not stated on the drawing}.]]>><< Reboiler duty {HOLD: E-203 duty, type and steam consumption | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "Steam flow to E-203 is controlled by FIC-203, which measures the flow with a flow element and acts on FV-203 (pneumatic, fail closed). FV-203 has isolation valves and a manual bypass with a normally closed globe valve. Condensate leaves E-203 through a strainer, a steam trap and a check valve to the LP condensate return.<< The source of the FIC-203 set point {HOLD#reb: set point source of FIC-203 (operator, ratio to feed or column temperature) - not shown on the P&IDs | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The Bottoms Pumps (P-203A/B) take suction from E-203 through a common suction header. P-203B is marked as the spare on P&ID-103, so one pump operates and the other is on standby. Each pump has a suction block valve, a temporary strainer, a discharge check valve, a discharge block valve and a local pressure gauge. The common discharge goes to storage as butane product through LV-201 (pneumatic, fail closed), which is positioned by the column level controller LIC-201. LV-201 has isolation valves and a manual bypass with a normally closed globe valve, and a spectacle blind is fitted at the battery limit.<< Pump rated capacity and head {HOLD: P-203A/B rated flow and differential head | Mechanical}.>>"
+  },
+  {
+   "type": "p",
+   "text": "A branch from the common discharge, upstream of LV-201, returns to C-201 through the restriction orifice RO-203.<<[[ This line keeps a minimum flow through the running pump when LV-201 is throttled {INF-M#minflow: The RO-203 line is the minimum-flow recirculation of P-203A/B || Small line from pump discharge through a restriction orifice back to the column, upstream of the level valve (motif M26); analyzer reported it as a recycle (INF-09, INF-10); could also serve start-up circulation}.]]>><< Orifice sizing {HOLD: RO-203 design flow | Process}.>>"
+  },
+  {
+   "type": "p",
+   "text": "<<No cooler is shown on the butane product line {HOLD: butane rundown temperature to storage and the need for a product cooler | Process}.>>",
+   "gap": true
+  },
+  {
+   "type": "h1",
+   "text": "Control philosophy and key process variables"
+  },
+  {
+   "type": "p",
+   "text": "The control loops shown on the P&IDs are listed in Table 3. All control valves are pneumatic and have the fail position stated on the drawings."
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Loop",
+    "Measured variable",
+    "Final element (fail position)",
+    "Function"
+   ],
+   "rows": [
+    [
+     "FIC-201",
+     "LPG feed flow",
+     "FV-201 (FC)",
+     "Feed flow to C-201<<[[; sets the unit throughput {@tput}]]>>"
+    ],
+    [
+     "LIC-201",
+     "C-201 level",
+     "LV-201 (FC)",
+     "Column level by the butane product flow (outlet)"
+    ],
+    [
+     "TIC-203",
+     "C-201 temperature",
+     "Set point of FIC-202",
+     "Column temperature by the reflux flow (cascade)"
+    ],
+    [
+     "FIC-202",
+     "Reflux flow",
+     "FV-202 (FO)",
+     "Reflux flow to C-201, remote set point from TIC-203"
+    ],
+    [
+     "LIC-202",
+     "V-202 level",
+     "LV-202 (FC)",
+     "Drum level by the propane product flow (outlet)"
+    ],
+    [
+     "FIC-203",
+     "LP steam flow to E-203",
+     "FV-203 (FC)",
+     "Reboiler heat input<< {@reb}>>"
+    ]
+   ],
+   "widths": [
+    14,
+    22,
+    24,
+    40
+   ],
+   "caption": "Table 3 - Control loops"
+  },
+  {
+   "type": "p",
+   "text": "Both inventories are held by their outlets: the column level by the bottoms (butane) product and the reflux drum level by the overhead (propane) product.[[ The feed rate therefore sets the throughput, and the products follow the feed.]]"
+  },
+  {
+   "type": "p",
+   "text": "<<No pressure controller is shown for C-201 or V-202; the column pressure is monitored only by a pressure transmitter with a high-pressure alarm {HOLD#pc: column pressure control method (e.g. condenser duty, flooded condenser or vent to flare) and set point | Process}.>>",
+   "gap": true
+  },
+  {
+   "type": "p",
+   "text": "<<The basis for the fail positions (reflux valve fail open; feed, steam and product valves fail closed) {HOLD: fail-safe philosophy for the control valves, to be confirmed in the HAZOP | Process Safety}.>>",
+   "gap": true
+  },
+  {
+   "type": "p",
+   "text": "<<Product quality control {HOLD: product quality monitoring (analysers or sampling) - none shown on the P&IDs | Process}.>>",
+   "gap": true
+  },
+  {
+   "type": "h1",
+   "text": "Operating modes"
+  },
+  {
+   "type": "p",
+   "text": "[[The unit is designed for continuous operation. ]]Each pump pair has a spare that can be lined up through its own block valves, and each control valve has a manual bypass for operation while the valve is out of service. Temporary strainers are fitted in the pump suctions.[[ The temporary strainers protect the pumps from construction debris during commissioning and start-up.]]<< Start-up, shutdown, turndown and alternative operating cases {HOLD#modes: start-up (including initial fill and total reflux), shutdown, turndown and alternative operating cases | Process}.>>"
+  },
+  {
+   "type": "h1",
+   "text": "Safeguarding and protective systems"
+  },
+  {
+   "type": "p",
+   "text": "C-201 is protected by PSV-201, set at 20 barg, which discharges to the flare header. The PSV has a car-sealed-open gate valve on its inlet and on its outlet.<< Relief cases and relief load {HOLD#relief: relief cases (e.g. fire, cooling water failure, reflux failure, blocked outlet), relief load and PSV sizing; protection of E-201, V-202 and E-203 | Process Safety}.>>"
+  },
+  {
+   "type": "p",
+   "text": "The column has a high-pressure alarm on its pressure transmitter. Check valves on the discharge of each pump and on the condensate line prevent backflow."
+  },
+  {
+   "type": "p",
+   "text": "<<No trips, interlocks or emergency isolation valves are shown on the P&IDs {HOLD#trips: trips, interlocks and emergency isolation (e.g. low-level pump protection, high-pressure reboiler cut-out) - none shown; to be defined after HAZOP | Process Safety}.>>",
+   "gap": true
+  },
+  {
+   "type": "h1",
+   "text": "Utilities and chemicals"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Utility",
+    "User",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Cooling water",
+     "Depropanizer Overhead Condenser (E-201)",
+     "Supply and return to the cooling water system<< {HOLD: cooling water supply and return temperatures and flow | Process}>>"
+    ],
+    [
+     "LP steam",
+     "Depropanizer Reboiler (E-203)",
+     "On flow control by FIC-203<< {HOLD: LP steam pressure and consumption | Process}>>"
+    ],
+    [
+     "LP condensate",
+     "Depropanizer Reboiler (E-203)",
+     "Through a steam trap to the LP condensate return"
+    ],
+    [
+     "<<[[Instrument air {INF-M#ia: Instrument air is required for the pneumatic control valve actuators || All five control valves are pneumatic; no air supply is drawn on the P&IDs}]]>>",
+     "Control valves FV-201, FV-202, FV-203, LV-201, LV-202",
+     "Pneumatic actuators"
+    ],
+    [
+     "<<Electric power {HOLD: motor ratings for P-202A/B and P-203A/B | Electrical}>>",
+     "Reflux Pumps (P-202A/B), Bottoms Pumps (P-203A/B)",
+     "-"
+    ]
+   ],
+   "widths": [
+    22,
+    40,
+    38
+   ],
+   "caption": "Table 4 - Utilities"
+  },
+  {
+   "type": "p",
+   "text": "No chemical injection is shown on the P&IDs."
+  },
+  {
+   "type": "h1",
+   "text": "Effluents, emissions and wastes"
+  },
+  {
+   "type": "p",
+   "text": "No continuous process effluent is shown on the P&IDs. The streams that leave the unit other than the products are:"
+  },
+  {
+   "type": "bullets",
+   "items": [
+    "Relief discharge from PSV-201 to the flare header (intermittent, on overpressure only).",
+    "Cooling water return from E-201 to the cooling water system.",
+    "LP condensate from E-203 to the LP condensate return."
+   ]
+  },
+  {
+   "type": "p",
+   "text": "<<Drains and vents {HOLD: drain and vent destinations (closed drain, flare) for equipment de-inventory and maintenance - not shown on the P&IDs | Process}.>>",
+   "gap": true
+  },
+  {
+   "type": "h1",
+   "text": "Main equipment list"
+  },
+  {
+   "type": "table",
+   "columns": [
+    "Description",
+    "Tag",
+    "Arrangement / data"
+   ],
+   "rows": [
+    [
+     "Depropanizer",
+     "C-201",
+     "1 off; 1.5 m ID x 24 m T/T, 30 trays; design 20 barg / 120 °C; CS"
+    ],
+    [
+     "Depropanizer Overhead Condenser",
+     "E-201",
+     "1 off; cooling water<< {HOLD: E-201 type and duty | Process}>>"
+    ],
+    [
+     "Reflux Drum",
+     "V-202",
+     "1 off<< {HOLD: V-202 dimensions and design conditions | Mechanical}>>"
+    ],
+    [
+     "Reflux Pumps",
+     "P-202A/B",
+     "Centrifugal; 1 operating, 1 spare"
+    ],
+    [
+     "Depropanizer Reboiler",
+     "E-203",
+     "1 off; LP steam<<[[; kettle type {@kettle}]]>>"
+    ],
+    [
+     "Bottoms Pumps",
+     "P-203A/B",
+     "Centrifugal; 1 operating, 1 spare"
+    ]
+   ],
+   "widths": [
+    34,
+    16,
+    50
+   ],
+   "caption": "Table 5 - Main equipment"
+  }
+ ]
+}

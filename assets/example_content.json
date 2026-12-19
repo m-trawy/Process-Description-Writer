@@ -1,6 +1,6 @@
 {
   "meta": {"title": "Process Description", "unit": "Digestion & Filtration Unit", "unitNo": "200",
-           "project": "Sample Acid Plant", "client": "Example Client", "docNo": "TL-XXXX-PR-PD-0001",
+           "project": "Sample Acid Plant", "client": "Example Client", "company": "Example Engineering Ltd", "site": "Example Site", "projectNo": "P-0000", "docNo": "XXXX-PR-PD-0001",
            "rev": "A", "date": "2026-12-14", "stage": "BAS", "purpose": "Issued for Review"},
   "revisions": [{"rev": "A", "date": "2026-12-14", "description": "Issued for review", "prepared": "Claude", "checked": "", "approved": ""}],
   "history": [{"rev": "A", "change": "First issue, generated from P&ID graph export. Open HOLDs listed in Annex A."}],

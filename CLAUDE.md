@@ -30,12 +30,17 @@ These are load-bearing. Breaking one produces a document that reads fine and is 
 - **Specified is not calculated.** A fixed split fraction is a specified recovery. Say so.
 - **Block IDs from a simulation are not plant tags.** Say so once in Section 1 and carry a
   HOLD for tag assignment.
-- **Use `assets/tl_logo_2024.png`.** Never redraw or recreate the logo.
-- **Spell the firm name exactly `T-Labs Engineering`.**
+- **The skill is company-neutral.** No organisation name, logo, address or house style is
+  built in. Project and organisation details come from the user (SKILL.md Step 0B) and
+  are spelled exactly as given. Never invent them or carry them over from another job.
+- **A logo is only ever the file the user supplied.** Never draw, recreate or fetch one.
+- **Styles live in `scripts/themes.json`.** Add a style there rather than hard-coding
+  colours or fonts in `build_docx.js`; every key must exist in every theme.
 
 ## Testing a change
 
-There is no automated suite. Run the worked examples:
+Run `npm test` (`python3 tests/run_all.py`): it runs every worked example below, all four
+issue variants, every style, and the PID Knowledge Graph cases. By hand:
 
 ```bash
 python3 scripts/analyze_graph.py assets/sample_graph.json -o /tmp/a.json --md /tmp/a.md

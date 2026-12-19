@@ -1,6 +1,6 @@
 {
   "meta": {"project": "Sample Acid Plant", "unit": "Digestion & Filtration Unit", "unitNo": "200",
-           "docNo": "TL-XXXX-PR-PD-0001", "rev": "A", "stage": "BAS", "client": "Example Client"},
+           "docNo": "XXXX-PR-PD-0001", "rev": "A", "stage": "BAS", "client": "Example Client"},
   "nodes": [
     {"id": "BL1", "class": "BatteryLimit", "name": "Slurry feed from Unit 100", "role": "terminal"},
     {"id": "BL2", "class": "BatteryLimit", "name": "Sulfuric acid from storage", "role": "terminal"},

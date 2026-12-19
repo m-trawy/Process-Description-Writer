@@ -1,0 +1,39 @@
+{
+  "_note": "Document styles for build_docx.js. Pick one with meta.style or --style <name>; add your own with --theme my-theme.json (same keys). Colours are hex without '#'. Fonts should be ones Word ships with, so the file looks the same on any machine.",
+  "classic": {
+    "label": "Classic - navy and grey, Calibri",
+    "font": "Calibri", "headingFont": "Calibri", "mono": "Consolas",
+    "text": "1F2937", "heading1": "1E3A5F", "heading2": "1E3A5F", "heading3": "4B5563",
+    "accent": "2F5D8A", "coverRule": "2F5D8A", "muted": "4B5563",
+    "tableHeadFill": "1E3A5F", "tableHeadText": "FFFFFF", "zebra": "F3F5F8", "labelFill": "EEF2F7", "line": "C5CCD6",
+    "h1Upper": true, "h1Rule": true,
+    "inf": "2F5D8A", "holdFill": "FFE8A3", "holdText": "6B4500", "tbcFill": "E5E7EB"
+  },
+  "modern": {
+    "label": "Modern - teal accent, Segoe UI, light tables",
+    "font": "Segoe UI", "headingFont": "Segoe UI Semibold", "mono": "Consolas",
+    "text": "222222", "heading1": "0F5E5A", "heading2": "0F766E", "heading3": "3F3F46",
+    "accent": "14B8A6", "coverRule": "14B8A6", "muted": "52525B",
+    "tableHeadFill": "CCEFEA", "tableHeadText": "0F3D3A", "zebra": "F4FBFA", "labelFill": "F4FBFA", "line": "B9DCD7",
+    "h1Upper": false, "h1Rule": false,
+    "inf": "0F766E", "holdFill": "FDE7B0", "holdText": "6B4500", "tbcFill": "E4E4E7"
+  },
+  "minimal": {
+    "label": "Minimal - black and grey, Arial, prints cleanly in mono",
+    "font": "Arial", "headingFont": "Arial", "mono": "Courier New",
+    "text": "000000", "heading1": "000000", "heading2": "000000", "heading3": "404040",
+    "accent": "000000", "coverRule": "000000", "muted": "404040",
+    "tableHeadFill": "D9D9D9", "tableHeadText": "000000", "zebra": "F2F2F2", "labelFill": "F2F2F2", "line": "808080",
+    "h1Upper": true, "h1Rule": true,
+    "inf": "404040", "holdFill": "E0E0E0", "holdText": "000000", "tbcFill": "EDEDED"
+  },
+  "technical": {
+    "label": "Technical report - Cambria serif body, slate and copper",
+    "font": "Cambria", "headingFont": "Calibri", "mono": "Consolas",
+    "text": "1C1C1C", "heading1": "2E3B4E", "heading2": "9A4A16", "heading3": "2E3B4E",
+    "accent": "9A4A16", "coverRule": "9A4A16", "muted": "4A4F57",
+    "tableHeadFill": "2E3B4E", "tableHeadText": "FFFFFF", "zebra": "F6F3EF", "labelFill": "F6F3EF", "line": "C9C2B8",
+    "h1Upper": true, "h1Rule": false,
+    "inf": "2E3B4E", "holdFill": "FBE3C8", "holdText": "6B2E05", "tbcFill": "E7E3DD"
+  }
+}

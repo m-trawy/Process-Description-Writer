@@ -1,0 +1,864 @@
+{
+ "meta": {
+  "source": "PID Knowledge Graph (pid-to-kg page readings, extract)",
+  "plantId": "pidkg_c201",
+  "drawings": [
+   {
+    "drawing": "P&ID-101",
+    "title": "C-201 DEPROPANIZER COLUMN",
+    "revision": "A"
+   },
+   {
+    "drawing": "P&ID-102",
+    "title": "E-201 OVERHEAD CONDENSER, V-202 REFLUX DRUM AND P-202A/B REFLUX PUMPS",
+    "revision": "A"
+   },
+   {
+    "drawing": "P&ID-103",
+    "title": "E-203 REBOILER AND P-203A/B BOTTOMS PUMPS",
+    "revision": "A"
+   }
+  ]
+ },
+ "nodes": [
+  {
+   "id": "BL1",
+   "class": "BatteryLimit",
+   "name": "BUTANE PRODUCT TO STORAGE",
+   "role": "terminal"
+  },
+  {
+   "id": "BL2",
+   "class": "BatteryLimit",
+   "name": "COOLING WATER RETURN",
+   "role": "terminal"
+  },
+  {
+   "id": "BL3",
+   "class": "BatteryLimit",
+   "name": "COOLING WATER SUPPLY",
+   "role": "terminal"
+  },
+  {
+   "id": "BL4",
+   "class": "BatteryLimit",
+   "name": "FLARE HEADER",
+   "role": "terminal"
+  },
+  {
+   "id": "BL5",
+   "class": "BatteryLimit",
+   "name": "LP CONDENSATE RETURN",
+   "role": "terminal"
+  },
+  {
+   "id": "BL6",
+   "class": "BatteryLimit",
+   "name": "LP STEAM HEADER",
+   "role": "terminal"
+  },
+  {
+   "id": "BL7",
+   "class": "BatteryLimit",
+   "name": "LPG FEED FROM STORAGE",
+   "role": "terminal"
+  },
+  {
+   "id": "BL8",
+   "class": "BatteryLimit",
+   "name": "PROPANE PRODUCT TO STORAGE",
+   "role": "terminal"
+  },
+  {
+   "id": "C201",
+   "class": "ProcessColumn",
+   "tag": "C-201",
+   "name": "DEPROPANIZER",
+   "role": "column",
+   "attributes": {
+    "size": "1.5 m ID x 24 m T/T, 30 trays",
+    "design": "20 barg / 120 C",
+    "material": "CS",
+    "drawings": [
+     "P&ID-101"
+    ]
+   }
+  },
+  {
+   "id": "E201",
+   "class": "HeatExchanger",
+   "tag": "E-201",
+   "name": "DEPROPANIZER OVERHEAD CONDENSER",
+   "role": "exchanger",
+   "attributes": {
+    "drawings": [
+     "P&ID-102"
+    ]
+   }
+  },
+  {
+   "id": "E203",
+   "class": "HeatExchanger",
+   "tag": "E-203",
+   "name": "DEPROPANIZER REBOILER",
+   "role": "exchanger",
+   "attributes": {
+    "drawings": [
+     "P&ID-103"
+    ]
+   }
+  },
+  {
+   "id": "FV201",
+   "class": "OperatedValve",
+   "tag": "FV-201",
+   "role": "control_valve",
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "drawings": [
+     "P&ID-101"
+    ],
+    "bypass": "bypass line drawn around this valve"
+   }
+  },
+  {
+   "id": "FV202",
+   "class": "OperatedValve",
+   "tag": "FV-202",
+   "role": "control_valve",
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FO",
+    "drawings": [
+     "P&ID-102"
+    ],
+    "bypass": "bypass line drawn around this valve"
+   }
+  },
+  {
+   "id": "FV203",
+   "class": "OperatedValve",
+   "tag": "FV-203",
+   "role": "control_valve",
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "drawings": [
+     "P&ID-103"
+    ],
+    "bypass": "bypass line drawn around this valve"
+   }
+  },
+  {
+   "id": "LV201",
+   "class": "OperatedValve",
+   "tag": "LV-201",
+   "role": "control_valve",
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "drawings": [
+     "P&ID-103"
+    ],
+    "bypass": "bypass line drawn around this valve"
+   }
+  },
+  {
+   "id": "LV202",
+   "class": "OperatedValve",
+   "tag": "LV-202",
+   "role": "control_valve",
+   "attributes": {
+    "actuator": "pneumatic",
+    "fail_position": "FC",
+    "drawings": [
+     "P&ID-102"
+    ],
+    "bypass": "bypass line drawn around this valve"
+   }
+  },
+  {
+   "id": "P202A",
+   "class": "CentrifugalPump",
+   "tag": "P-202A",
+   "name": "REFLUX PUMP",
+   "role": "pump",
+   "attributes": {
+    "drawings": [
+     "P&ID-102"
+    ]
+   }
+  },
+  {
+   "id": "P202B",
+   "class": "CentrifugalPump",
+   "tag": "P-202B",
+   "name": "REFLUX PUMP (SPARE)",
+   "role": "pump",
+   "attributes": {
+    "drawings": [
+     "P&ID-102"
+    ]
+   }
+  },
+  {
+   "id": "P203A",
+   "class": "CentrifugalPump",
+   "tag": "P-203A",
+   "name": "BOTTOMS PUMP",
+   "role": "pump",
+   "attributes": {
+    "drawings": [
+     "P&ID-103"
+    ]
+   }
+  },
+  {
+   "id": "P203B",
+   "class": "CentrifugalPump",
+   "tag": "P-203B",
+   "name": "BOTTOMS PUMP (SPARE)",
+   "role": "pump",
+   "attributes": {
+    "drawings": [
+     "P&ID-103"
+    ]
+   }
+  },
+  {
+   "id": "PSV201",
+   "class": "SafetyValve",
+   "tag": "PSV-201",
+   "role": "relief",
+   "attributes": {
+    "set": "20 barg",
+    "drawings": [
+     "P&ID-101"
+    ]
+   }
+  },
+  {
+   "id": "RO203",
+   "class": "RestrictionOrifice",
+   "tag": "RO-203",
+   "role": "valve",
+   "attributes": {
+    "drawings": [
+     "P&ID-103"
+    ]
+   }
+  },
+  {
+   "id": "V202",
+   "class": "Vessel",
+   "tag": "V-202",
+   "name": "REFLUX DRUM",
+   "role": "vessel",
+   "attributes": {
+    "drawings": [
+     "P&ID-102"
+    ]
+   }
+  },
+  {
+   "id": "FE201",
+   "class": "Instrument",
+   "tag": "FE-201",
+   "role": "instrument",
+   "attributes": {
+    "location": "field"
+   }
+  },
+  {
+   "id": "FE202",
+   "class": "Instrument",
+   "tag": "FE-202",
+   "role": "instrument",
+   "attributes": {
+    "location": "field"
+   }
+  },
+  {
+   "id": "FE203",
+   "class": "Instrument",
+   "tag": "FE-203",
+   "role": "instrument",
+   "attributes": {
+    "location": "field"
+   }
+  },
+  {
+   "id": "FIC201",
+   "class": "Instrument",
+   "tag": "FIC-201",
+   "role": "instrument",
+   "attributes": {
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "FIC202",
+   "class": "Instrument",
+   "tag": "FIC-202",
+   "role": "instrument",
+   "attributes": {
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "FIC203",
+   "class": "Instrument",
+   "tag": "FIC-203",
+   "role": "instrument",
+   "attributes": {
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "FT201",
+   "class": "Instrument",
+   "tag": "FT-201",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "FV201"
+   }
+  },
+  {
+   "id": "FT202",
+   "class": "Instrument",
+   "tag": "FT-202",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "FV202"
+   }
+  },
+  {
+   "id": "FT203",
+   "class": "Instrument",
+   "tag": "FT-203",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "FV203"
+   }
+  },
+  {
+   "id": "LG201",
+   "class": "Instrument",
+   "tag": "LG-201",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "C201"
+   }
+  },
+  {
+   "id": "LIC201",
+   "class": "Instrument",
+   "tag": "LIC-201",
+   "role": "instrument",
+   "attributes": {
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "LIC202",
+   "class": "Instrument",
+   "tag": "LIC-202",
+   "role": "instrument",
+   "attributes": {
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "LT201",
+   "class": "Instrument",
+   "tag": "LT-201",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "C201"
+   }
+  },
+  {
+   "id": "LT202",
+   "class": "Instrument",
+   "tag": "LT-202",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "V202"
+   }
+  },
+  {
+   "id": "PI202A",
+   "class": "Instrument",
+   "tag": "PI-202A",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "P202A"
+   }
+  },
+  {
+   "id": "PI202B",
+   "class": "Instrument",
+   "tag": "PI-202B",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "P202B"
+   }
+  },
+  {
+   "id": "PI203A",
+   "class": "Instrument",
+   "tag": "PI-203A",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "P203A"
+   }
+  },
+  {
+   "id": "PI203B",
+   "class": "Instrument",
+   "tag": "PI-203B",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "P203B"
+   }
+  },
+  {
+   "id": "PT201",
+   "class": "Instrument",
+   "tag": "PT-201",
+   "role": "instrument",
+   "attributes": {
+    "alarm": "H",
+    "location": "field",
+    "measures": "C201"
+   }
+  },
+  {
+   "id": "TIC203",
+   "class": "Instrument",
+   "tag": "TIC-203",
+   "role": "instrument",
+   "attributes": {
+    "location": "dcs"
+   }
+  },
+  {
+   "id": "TT203",
+   "class": "Instrument",
+   "tag": "TT-203",
+   "role": "instrument",
+   "attributes": {
+    "location": "field",
+    "measures": "C201"
+   }
+  }
+ ],
+ "lines": [
+  {
+   "tag": "6\"-CWS-4001-W1A",
+   "from": {
+    "node": "BL3"
+   },
+   "to": {
+    "node": "E201"
+   },
+   "fluidCode": "CWS",
+   "id": "L01"
+  },
+  {
+   "tag": "3\"-LS-5001-S1A-IP",
+   "from": {
+    "node": "BL6"
+   },
+   "to": {
+    "node": "FV203"
+   },
+   "fluidCode": "LS",
+   "id": "L02"
+  },
+  {
+   "tag": "3\"-PL-2001-A3A",
+   "from": {
+    "node": "BL7"
+   },
+   "to": {
+    "node": "FV201"
+   },
+   "fluidCode": "PL",
+   "id": "L03"
+  },
+  {
+   "tag": "6\"-PL-2050-A3A-IH",
+   "from": {
+    "node": "C201"
+   },
+   "to": {
+    "node": "E203"
+   },
+   "fluidCode": "PL",
+   "id": "L04"
+  },
+  {
+   "tag": "3\"-FL-2060-A3A",
+   "from": {
+    "node": "C201"
+   },
+   "to": {
+    "node": "PSV201"
+   },
+   "fluidCode": "FL",
+   "id": "L05"
+  },
+  {
+   "tag": "8\"-PG-2010-A3A-IH",
+   "from": {
+    "node": "C201"
+   },
+   "to": {
+    "node": "E201"
+   },
+   "fluidCode": "PG",
+   "id": "L06"
+  },
+  {
+   "tag": "4\"-PL-2011-A3A",
+   "from": {
+    "node": "E201"
+   },
+   "to": {
+    "node": "V202"
+   },
+   "fluidCode": "PL",
+   "id": "L07"
+  },
+  {
+   "tag": "6\"-CWR-4002-W1A",
+   "from": {
+    "node": "E201"
+   },
+   "to": {
+    "node": "BL2"
+   },
+   "fluidCode": "CWR",
+   "id": "L08"
+  },
+  {
+   "tag": "4\"-PL-2080-A3A",
+   "from": {
+    "node": "E203"
+   },
+   "to": {
+    "node": "P203A"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "4\"-PL-2081-A3A"
+   ],
+   "id": "L09"
+  },
+  {
+   "tag": "4\"-PL-2080-A3A",
+   "from": {
+    "node": "E203"
+   },
+   "to": {
+    "node": "P203B"
+   },
+   "fluidCode": "PL",
+   "id": "L10"
+  },
+  {
+   "tag": "8\"-PG-2051-A3A-IH",
+   "from": {
+    "node": "E203"
+   },
+   "to": {
+    "node": "C201"
+   },
+   "fluidCode": "PG",
+   "id": "L11"
+  },
+  {
+   "tag": "1-1/2\"-SC-5002-S1A-IP",
+   "from": {
+    "node": "E203"
+   },
+   "to": {
+    "node": "BL5"
+   },
+   "fluidCode": "SC",
+   "id": "L12"
+  },
+  {
+   "tag": "3\"-PL-2001-A3A",
+   "from": {
+    "node": "FV201"
+   },
+   "to": {
+    "node": "C201"
+   },
+   "fluidCode": "PL",
+   "id": "L13"
+  },
+  {
+   "tag": "3\"-PL-2030-A3A",
+   "from": {
+    "node": "FV202"
+   },
+   "to": {
+    "node": "C201"
+   },
+   "fluidCode": "PL",
+   "id": "L14"
+  },
+  {
+   "tag": "3\"-LS-5001-S1A-IP",
+   "from": {
+    "node": "FV203"
+   },
+   "to": {
+    "node": "E203"
+   },
+   "fluidCode": "LS",
+   "id": "L15"
+  },
+  {
+   "tag": "3\"-PL-2090-A3A",
+   "from": {
+    "node": "LV201"
+   },
+   "to": {
+    "node": "BL1"
+   },
+   "fluidCode": "PL",
+   "id": "L16"
+  },
+  {
+   "tag": "2\"-PL-2040-A3A",
+   "from": {
+    "node": "LV202"
+   },
+   "to": {
+    "node": "BL8"
+   },
+   "fluidCode": "PL",
+   "id": "L17"
+  },
+  {
+   "tag": "2\"-PL-2040-A3A",
+   "from": {
+    "node": "P202A"
+   },
+   "to": {
+    "node": "LV202"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "3\"-PL-2031-A3A"
+   ],
+   "id": "L18"
+  },
+  {
+   "tag": "3\"-PL-2030-A3A",
+   "from": {
+    "node": "P202A"
+   },
+   "to": {
+    "node": "FV202"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "3\"-PL-2031-A3A"
+   ],
+   "id": "L19"
+  },
+  {
+   "tag": "2\"-PL-2040-A3A",
+   "from": {
+    "node": "P202B"
+   },
+   "to": {
+    "node": "LV202"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "3\"-PL-2030-A3A"
+   ],
+   "id": "L20"
+  },
+  {
+   "tag": "3\"-PL-2030-A3A",
+   "from": {
+    "node": "P202B"
+   },
+   "to": {
+    "node": "FV202"
+   },
+   "fluidCode": "PL",
+   "id": "L21"
+  },
+  {
+   "tag": "2\"-PL-2095-A3A",
+   "from": {
+    "node": "P203A"
+   },
+   "to": {
+    "node": "RO203"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "3\"-PL-2091-A3A"
+   ],
+   "id": "L22"
+  },
+  {
+   "tag": "3\"-PL-2090-A3A",
+   "from": {
+    "node": "P203A"
+   },
+   "to": {
+    "node": "LV201"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "3\"-PL-2091-A3A"
+   ],
+   "id": "L23"
+  },
+  {
+   "tag": "2\"-PL-2095-A3A",
+   "from": {
+    "node": "P203B"
+   },
+   "to": {
+    "node": "RO203"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "3\"-PL-2090-A3A"
+   ],
+   "id": "L24"
+  },
+  {
+   "tag": "3\"-PL-2090-A3A",
+   "from": {
+    "node": "P203B"
+   },
+   "to": {
+    "node": "LV201"
+   },
+   "fluidCode": "PL",
+   "id": "L25"
+  },
+  {
+   "tag": "3\"-FL-2060-A3A",
+   "from": {
+    "node": "PSV201"
+   },
+   "to": {
+    "node": "BL4"
+   },
+   "fluidCode": "FL",
+   "id": "L26"
+  },
+  {
+   "tag": "2\"-PL-2095-A3A",
+   "from": {
+    "node": "RO203"
+   },
+   "to": {
+    "node": "C201"
+   },
+   "fluidCode": "PL",
+   "id": "L27"
+  },
+  {
+   "tag": "4\"-PL-2021-A3A",
+   "from": {
+    "node": "V202"
+   },
+   "to": {
+    "node": "P202A"
+   },
+   "fluidCode": "PL",
+   "via": [
+    "4\"-PL-2020-A3A"
+   ],
+   "id": "L28"
+  },
+  {
+   "tag": "4\"-PL-2020-A3A",
+   "from": {
+    "node": "V202"
+   },
+   "to": {
+    "node": "P202B"
+   },
+   "fluidCode": "PL",
+   "id": "L29"
+  }
+ ],
+ "loops": [
+  {
+   "id": "C1",
+   "tag": "FIC-201",
+   "variable": "F",
+   "measures": "FV201",
+   "actsOn": "FV201",
+   "type": "simple"
+  },
+  {
+   "id": "C2",
+   "tag": "LIC-201",
+   "variable": "L",
+   "measures": "C201",
+   "actsOn": "LV201",
+   "type": "simple"
+  },
+  {
+   "id": "C3",
+   "tag": "TIC-203",
+   "variable": "T",
+   "measures": "C201",
+   "actsOn": "FV202",
+   "type": "cascade",
+   "resets": "C5"
+  },
+  {
+   "id": "C4",
+   "tag": "LIC-202",
+   "variable": "L",
+   "measures": "V202",
+   "actsOn": "LV202",
+   "type": "simple"
+  },
+  {
+   "id": "C5",
+   "tag": "FIC-202",
+   "variable": "F",
+   "measures": "FV202",
+   "actsOn": "FV202",
+   "type": "cascade"
+  },
+  {
+   "id": "C6",
+   "tag": "FIC-203",
+   "variable": "F",
+   "measures": "FV203",
+   "actsOn": "FV203",
+   "type": "simple"
+  }
+ ],
+ "readerIssues": []
+}

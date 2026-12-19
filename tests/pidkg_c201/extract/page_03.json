@@ -1,0 +1,82 @@
+{
+ "schema_version": "1.0",
+ "page": 3,
+ "sheet": {"drawing_number": "P&ID-102", "title": "E-201 OVERHEAD CONDENSER, V-202 REFLUX DRUM AND P-202A/B REFLUX PUMPS", "revision": "A", "drawing_type": "pid", "issue_status": "NOT FOR CONSTRUCTION"},
+ "equipment": [
+  {"id": "E-201", "tag": "E-201", "kind": "heat_exchanger", "name": "DEPROPANIZER OVERHEAD CONDENSER", "bbox": [0.2, 0.29, 0.305, 0.38]},
+  {"id": "V-202", "tag": "V-202", "kind": "pressure_vessel", "name": "REFLUX DRUM", "bbox": [0.2, 0.53, 0.33, 0.61]},
+  {"id": "P-202A", "tag": "P-202A", "kind": "centrifugal_pump", "name": "REFLUX PUMP", "bbox": [0.37, 0.87, 0.395, 0.91]},
+  {"id": "P-202B", "tag": "P-202B", "kind": "centrifugal_pump", "name": "REFLUX PUMP (SPARE)", "bbox": [0.46, 0.87, 0.485, 0.91]}
+ ],
+ "components": [
+  {"id": "V1", "kind": "gate_valve", "bbox": [0.145, 0.31, 0.16, 0.33]},
+  {"id": "V2", "kind": "gate_valve", "bbox": [0.09, 0.355, 0.105, 0.37]},
+  {"id": "V3", "kind": "gate_valve", "bbox": [0.275, 0.68, 0.29, 0.7]},
+  {"id": "V4", "kind": "gate_valve", "bbox": [0.305, 0.76, 0.32, 0.78]},
+  {"id": "S1", "kind": "strainer", "notes": "TEMP", "bbox": [0.33, 0.89, 0.34, 0.905]},
+  {"id": "R1", "kind": "reducer", "size": "4x3", "bbox": [0.345, 0.89, 0.355, 0.905]},
+  {"id": "V5", "kind": "gate_valve", "bbox": [0.41, 0.76, 0.425, 0.78]},
+  {"id": "S2", "kind": "strainer", "notes": "TEMP", "bbox": [0.41, 0.82, 0.425, 0.835]},
+  {"id": "R2", "kind": "reducer", "size": "4x3", "bbox": [0.435, 0.89, 0.445, 0.905]},
+  {"id": "R3", "kind": "reducer", "size": "2x3", "bbox": [0.375, 0.83, 0.385, 0.85]},
+  {"id": "CV1", "kind": "check_valve", "bbox": [0.395, 0.705, 0.41, 0.72]},
+  {"id": "V6", "kind": "gate_valve", "bbox": [0.43, 0.705, 0.445, 0.72]},
+  {"id": "R4", "kind": "reducer", "size": "2x3", "bbox": [0.465, 0.83, 0.475, 0.85]},
+  {"id": "CV2", "kind": "check_valve", "bbox": [0.465, 0.765, 0.48, 0.785]},
+  {"id": "V7", "kind": "gate_valve", "bbox": [0.465, 0.735, 0.48, 0.755]},
+  {"id": "V8", "kind": "gate_valve", "bbox": [0.57, 0.68, 0.585, 0.7]},
+  {"id": "R5", "kind": "reducer", "size": "3x2", "bbox": [0.6, 0.68, 0.61, 0.7]},
+  {"id": "FV-202", "tag": "FV-202", "kind": "control_valve", "actuator": "pneumatic", "fail_position": "FO", "bbox": [0.615, 0.675, 0.63, 0.7]},
+  {"id": "R6", "kind": "reducer", "size": "2x3", "bbox": [0.645, 0.68, 0.655, 0.7]},
+  {"id": "V9", "kind": "gate_valve", "bbox": [0.69, 0.68, 0.705, 0.7]},
+  {"id": "V10", "kind": "globe_valve", "normal_position": "closed", "bbox": [0.68, 0.755, 0.695, 0.775]},
+  {"id": "V11", "kind": "gate_valve", "bbox": [0.53, 0.495, 0.545, 0.515]},
+  {"id": "LV-202", "tag": "LV-202", "kind": "control_valve", "actuator": "pneumatic", "fail_position": "FC", "bbox": [0.575, 0.495, 0.59, 0.52]},
+  {"id": "V12", "kind": "gate_valve", "bbox": [0.64, 0.495, 0.655, 0.515]},
+  {"id": "V13", "kind": "globe_valve", "normal_position": "closed", "bbox": [0.62, 0.42, 0.635, 0.44]},
+  {"id": "SB1", "kind": "spectacle_blind", "bbox": [0.67, 0.5, 0.68, 0.51]},
+  {"id": "V14", "kind": "gate_valve", "bbox": [0.695, 0.495, 0.71, 0.515]}
+ ],
+ "instruments": [
+  {"id": "LT-202", "tag": "LT-202", "location": "field", "measures": {"line": "L5"}, "bbox": [0.39, 0.49, 0.405, 0.515]},
+  {"id": "LIC-202", "tag": "LIC-202", "location": "dcs", "bbox": [0.465, 0.56, 0.48, 0.585]},
+  {"id": "PI-202A", "tag": "PI-202A", "location": "field", "measures": {"line": "L8", "after": "R3"}, "bbox": [0.345, 0.74, 0.36, 0.765]},
+  {"id": "PI-202B", "tag": "PI-202B", "location": "field", "measures": {"line": "L9", "after": "R4"}, "bbox": [0.435, 0.795, 0.45, 0.82]},
+  {"id": "FE-202", "tag": "FE-202", "location": "field", "bbox": [0.5, 0.675, 0.51, 0.7]},
+  {"id": "FT-202", "tag": "FT-202", "location": "field", "measures": {"line": "L9", "after": "FE-202"}, "bbox": [0.51, 0.63, 0.525, 0.655]},
+  {"id": "FIC-202", "tag": "FIC-202", "location": "dcs", "bbox": [0.595, 0.6, 0.61, 0.625]}
+ ],
+ "lines": [
+  {"id": "L1", "line_number": "8\"-PG-2010-A3A-IH", "from": "OPC1", "to": "E-201"},
+  {"id": "L2", "line_number": "6\"-CWS-4001-W1A", "from": "B1", "to": "E-201", "path": ["V1"]},
+  {"id": "L3", "line_number": "6\"-CWR-4002-W1A", "from": "E-201", "to": "B2", "path": ["V2"]},
+  {"id": "L4", "line_number": "4\"-PL-2011-A3A", "from": "E-201", "to": "V-202"},
+  {"id": "L5", "line_number": "2\"-P-2071-A3A", "from": "V-202", "to": "V-202", "notes": "level bridle"},
+  {"id": "L6", "line_number": "4\"-PL-2020-A3A", "from": "V-202", "to": "P-202B", "path": ["V3", "V5", "S2", "R2"]},
+  {"id": "L7", "line_number": "4\"-PL-2021-A3A", "from": {"line": "L6", "after": "V3"}, "to": "P-202A", "path": ["V4", "S1", "R1"]},
+  {"id": "L8", "line_number": "3\"-PL-2031-A3A", "from": "P-202A", "to": {"line": "L9", "after": "V7"}, "path": ["R3", "CV1", "V6"]},
+  {"id": "L9", "line_number": "3\"-PL-2030-A3A", "from": "P-202B", "to": "OPC2", "path": ["R4", "CV2", "V7", "FE-202", "V8", "R5", "FV-202", "R6", "V9"]},
+  {"id": "L10", "line_number": "3\"-PL-2030B-A3A", "from": {"line": "L9", "after": "FE-202"}, "to": {"line": "L9", "after": "V9"}, "path": ["V10"]},
+  {"id": "L11", "line_number": "2\"-PL-2040-A3A", "from": {"line": "L9", "after": "V7"}, "to": "B3", "path": ["V11", "LV-202", "V12", "SB1", "V14"]},
+  {"id": "L12", "line_number": "2\"-PL-2040B-A3A", "from": {"line": "L11"}, "to": {"line": "L11", "after": "V12"}, "path": ["V13"]}
+ ],
+ "signals": [
+  {"from": "LT-202", "to": "LIC-202", "type": "electrical", "purpose": "measurement"},
+  {"from": "LIC-202", "to": "LV-202", "type": "electrical", "purpose": "control"},
+  {"from": "FT-202", "to": "FIC-202", "type": "electrical", "purpose": "measurement"},
+  {"from": "FIC-202", "to": "FV-202", "type": "electrical", "purpose": "control"},
+  {"from": "OPCS1", "to": "FIC-202", "type": "electrical", "purpose": "control", "notes": "remote set point from TIC-203"}
+ ],
+ "off_page_connectors": [
+  {"id": "OPC1", "direction": "in", "name": "C-201 DEPROPANIZER", "other_drawing": "P&ID-101", "other_item": "C-201", "line_number": "8\"-PG-2010-A3A-IH", "bbox": [0.03, 0.21, 0.06, 0.23]},
+  {"id": "OPC2", "direction": "out", "name": "C-201 DEPROPANIZER", "other_drawing": "P&ID-101", "other_item": "C-201", "line_number": "3\"-PL-2030-A3A", "bbox": [0.75, 0.68, 0.785, 0.7]},
+  {"id": "OPCS1", "direction": "in", "name": "TIC-203", "other_drawing": "P&ID-101", "other_item": "TIC-203", "bbox": [0.67, 0.61, 0.69, 0.625]}
+ ],
+ "boundaries": [
+  {"id": "B1", "name": "COOLING WATER SUPPLY", "direction": "source", "bbox": [0.03, 0.31, 0.06, 0.33]},
+  {"id": "B2", "name": "COOLING WATER RETURN", "direction": "sink", "bbox": [0.03, 0.355, 0.06, 0.37]},
+  {"id": "B3", "name": "PROPANE PRODUCT TO STORAGE", "direction": "sink", "bbox": [0.75, 0.49, 0.785, 0.51]}
+ ],
+ "tiles_reviewed": ["r1c1", "r1c2", "r1c3", "r1c4", "r2c1", "r2c2", "r2c3", "r2c4", "r3c1", "r3c2", "r3c3", "r3c4"],
+ "unreadable": []
+}

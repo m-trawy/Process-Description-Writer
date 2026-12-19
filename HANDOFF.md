@@ -1,8 +1,7 @@
 # Process Description skill — handoff
 
-**Owner:** T-Labs Engineering
 **Status:** working, in use
-**Last updated:** 17 December 2026
+**Last updated:** 19 December 2026 (Rev B: company-neutral styling, project-details intake, PID Knowledge Graph input)
 
 This document is for whoever picks the skill up next — to run it, to change it, or to
 extend it. It covers what the skill does, the method behind it, the workflow, the
@@ -22,8 +21,9 @@ statements nobody can trace. The skill is built to avoid those specific failures
 rules in `references/writing-rules.md` come from a survey of 15 industry PDs recorded in
 `references/survey.md`.
 
-**Output:** a T-Labs branded Word document — cover, revision table, revision history,
-table of contents, auto-numbered headings, and an annex registering every open point.
+**Output:** a Word document in the user's own name and style — cover with the project
+details they gave, revision table, revision history, table of contents, auto-numbered
+headings, and an annex registering every open point. Nothing company-specific is built in.
 
 ---
 
@@ -31,14 +31,16 @@ table of contents, auto-numbered headings, and an annex registering every open p
 
 | Feature | What it does |
 |---|---|
-| Three input modes | Enrich a draft the user already has; generate from a P&ID / Plant-as-Code graph JSON; generate from an Aspen Plus case |
+| Four input modes | Enrich a draft the user already has; generate from a P&ID / Plant-as-Code graph JSON; generate from a PID Knowledge Graph (pid-to-kg); generate from an Aspen Plus case |
+| PID Knowledge Graph reading | Converts pid-to-kg's `graph.json` (or its per-sheet readings) into the process graph: kept items, lines through valves, fittings and off-page connectors, loops and cascades, interlocks, reader issues |
 | Aspen Plus case reading | Reads `.bkp`, `.apwz` and `.inp` directly: connectivity, block specifications, converged stream results, duties, utilities, reaction stoichiometry, run status |
 | Stage-aware depth | Four stages (CON, BAS, DET, OPS) with a depth matrix that decides which sections appear and how far each goes |
 | Two issue switches | Gap markers shown or hidden; scope complete or available-data-only. Four issue variants from one authored source |
 | Marker and register system | `HOLD`, `TBC` and `INF` markers numbered automatically in document order, with a matching annex register |
 | Model-quality findings | The Aspen analyser reports open ends, deactivated design specs, inactive blocks, mass imbalances, undeclared Henry components, utility inconsistencies |
 | Consistency checking | A checker catches markers with no register row, orphan register rows, out-of-order numbering, tags not in the source, and source equipment never mentioned |
-| T-Labs branding | Logo on cover and page header, house colours and typography, applied by the builder |
+| Project details intake | Project, client, site, unit, document number, organisation, logo and style collected once from the user (Step 0B); nothing invented |
+| Styles | Four built-in styles in `scripts/themes.json` (classic, modern, minimal, technical) or a custom theme file; optional user-supplied logo |
 
 ---
 
@@ -167,8 +169,9 @@ one, say so.
 
 ```
 Step 0  Options card          four questions, once, before reading anything
+Step 0B Project details       one plain message for project, client, organisation, logo, style
 Step 1  Read references       structure.md + writing-rules.md, plus the mode's own
-Step 2  Analyse the source    2A graph JSON | 2B draft | 2C Aspen case
+Step 2  Analyse the source    2A graph JSON | 2B draft | 2C Aspen case | 2D PID Knowledge Graph
 Step 3  Author source.json    spans and markers; then number, then build
 Step 4  Check                 consistency checker, render, focus-point checks
 Step 5  Reply                 deliver, report findings, state assumptions
@@ -182,6 +185,23 @@ first in question 2. Skip any question the user's message already answered; if a
 are answered, show no card. Ask once — settle anything else through HOLDs or the review
 findings. On an unattended run, use the defaults (BAS, show, complete) and say so in the
 first line of the reply.
+
+### Step 0B — project details
+
+The cover, header and footer carry only what the user gives: project, project number,
+client, site, unit, document number, revision, organisation name and footer line, logo
+file, signatories and style. Pre-fill from the source, ask once for the rest in one plain
+message, default anything unanswered (`TBA` or left out). Never fill these from guesswork
+or an earlier job.
+
+### Step 2D — PID Knowledge Graph
+
+```bash
+python3 scripts/convert_pidkg.py <work/plant | graph.json> -o graph.json --md conversion.md
+```
+
+Then Step 2A on the converted graph. `references/pidkg-input.md` explains the mapping and
+the analyser readings to correct by hand on drawings read back into a graph.
 
 ### Step 2A — graph JSON
 
@@ -254,22 +274,29 @@ references/
   survey.md                   the 15-PD survey the rules derive from
   graph-reasoning.md          statement levels, HOLD policy, motif library (graph mode)
   aspen-extraction.md         file formats, duty units, component order, findings (Aspen mode)
+  pidkg-input.md              PID Knowledge Graph mapping and corrections (pid-to-kg mode)
 scripts/
   analyze_graph.py            graph JSON  -> analysis.json / analysis.md
   analyze_aspen.py            Aspen case  -> analysis.json / analysis.md
+  convert_pidkg.py            pid-to-kg graph.json or page readings -> graph JSON
   number_markers.py           source.json -> content.json (+ gaps.json)
   check_pd.py                 consistency checks on content.json
-  build_docx.js               content.json -> branded .docx
+  build_docx.js               content.json -> styled .docx
+  themes.json                 the built-in styles (colours, fonts, heading treatment)
 assets/
-  tl_logo_2024.png            the official logo — never redraw it
   sample_graph.json           worked example input
   example_content.json        worked example built from sample_graph.json
   example_source_with_spans.json   a source authored with spans; builds all four variants
+tests/
+  run_all.py                  runs every worked example through the whole chain
+  pidkg_c201/                 C-201 depropanizer: AI P&ID Generator drawings read by pid-to-kg
+  pidkg_synthetic/            hand-written graph.json exercising the graph.json reader
 ```
 
 ### Data contracts
 
 ```
+PID KG ─ convert_pidkg.py ─┐
                  ┌─ analyze_graph.py ─┐
 source material ─┤                    ├─> analysis.json ──> (Claude authors)
                  └─ analyze_aspen.py ─┘                            │
@@ -368,6 +395,7 @@ thing this skill exists to prevent in its own output; the same applies to its so
 | A new inference motif | `analyze_graph.py` motif library, or the motif section of `analyze_aspen.py` | Give it an ID, a confidence and evidence. Never emit `H` confidence for something a stated attribute does not settle |
 | A new model finding | the `find(...)` calls in `analyze_aspen.py` | Phrase it as an observation with its evidence, not as a correction. The user owns the model |
 | A new input mode | a new `analyze_*.py` emitting the same `analysis.json` shape, a new Step 2x in `SKILL.md`, a reference file, and an option on the Step 0 card | The shared `analysis.json` contract is what keeps the rest of the chain unchanged |
+| A new document style | `scripts/themes.json` | Every theme must carry every key; use fonts Word ships with, so the file looks the same everywhere |
 | A new block type in the document | `build_docx.js` block dispatch, and the schema note at the top of that file | `check_pd.py` and `number_markers.py` both walk blocks — check they handle it |
 
 ---
@@ -387,15 +415,21 @@ thing this skill exists to prevent in its own output; the same applies to its so
 - **The Aspen analyser reads; it does not validate thermodynamics.** A converged case can
   still be physically wrong. The findings catch structural problems, not modelling
   judgement.
-- **No automated test suite.** Validation is by running the worked examples and comparing.
-  See `CLAUDE.md` for the commands.
+- **Regression tests are end-to-end only.** `npm test` (`tests/run_all.py`) runs every worked
+  example through the chain and compares the PID Knowledge Graph conversions exactly; there
+  are no unit tests and no check of the prose itself.
+- **PID Knowledge Graph mode inherits the analyser's blind spots.** Reflux, reboiler return
+  and minimum-flow lines come out as recycles, and sectioning around a column is poor; the
+  writer corrects these by hand (`references/pidkg-input.md`). The C-201 readings were made
+  from an earlier drawing revision than the PDF beside them, so the PD lacks PIC-201,
+  TIC-207 and the trips that the current drawing and `model.json` show.
 
 ---
 
 ## 11. Validating a change
 
-Before committing a change to any script, run the full chain on the worked example and
-confirm it still builds clean:
+Before committing a change to any script, run `npm test` (or `python3 tests/run_all.py`).
+It runs the steps below on every worked example and stops at the first failure. By hand:
 
 ```bash
 python3 scripts/analyze_graph.py assets/sample_graph.json -o /tmp/a.json --md /tmp/a.md
