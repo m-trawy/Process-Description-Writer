@@ -40,6 +40,7 @@ headings, and an annex registering every open point. Nothing company-specific is
 | Model-quality findings | The Aspen analyser reports open ends, deactivated design specs, inactive blocks, mass imbalances, undeclared Henry components, utility inconsistencies |
 | Consistency checking | A checker catches markers with no register row, orphan register rows, out-of-order numbering, tags not in the source, and source equipment never mentioned |
 | Project details intake | Project, client, site, unit, document number, organisation, logo and style collected once from the user (Step 0B); nothing invented |
+| Draft notice | Every Word file carries a fixed notice on the cover and in the footer: AI-assisted draft, not to be used or handed to a client until a qualified engineer has reviewed and revised it; Claude restates it on delivery |
 | Styles | Four built-in styles in `scripts/themes.json` (classic, modern, minimal, technical) or a custom theme file; optional user-supplied logo |
 
 ---

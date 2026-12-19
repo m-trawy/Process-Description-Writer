@@ -2,6 +2,9 @@
 
 By Mohamed El Trawy ([@m-trawy](https://github.com/m-trawy)).
 
+> **Draft output only.** Nothing this skill produces may be used or given to a client until
+> a qualified engineer has reviewed and revised it. See [Disclaimer](#disclaimer).
+
 **Hand over a draft, a P&ID graph, a PID Knowledge Graph or an Aspen Plus case, and get a
 process description that says how the plant works, names every item by its tag, and lists
 every gap instead of filling it.**
@@ -184,10 +187,10 @@ Knowledge Graph cases.
 
 ## Disclaimer
 
-The process descriptions are draft engineering documents. They must be reviewed by a
-qualified process engineer before they are used for design, procurement, construction,
-operations, management of change, or safety studies such as HAZOP or LOPA. The skill does
-no sizing, no relief case analysis and no hazard analysis.
+**Draft for engineering review only.** Every document this skill produces is a draft prepared with AI assistance. It must not be used for design, procurement, construction, operation, management of change or safety studies, and must not be handed over to a client or any other third party, until a qualified process engineer has reviewed, revised and approved it. The skill does no sizing, no relief case analysis and no hazard analysis, and its output can contain errors that read as fact.
+
+The same notice is printed on the cover and in the footer of every Word file the skill
+builds, and Claude restates it each time it hands a document over.
 
 ## Repository layout
 

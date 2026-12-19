@@ -5,6 +5,8 @@ description: Write or enrich a chemical/process plant Process Description (PD) a
 
 # Process Description skill
 
+> **Draft for engineering review only.** Everything this skill produces is an AI-assisted draft. It must not be used for design, procurement, construction or operation, and must not be handed over to a client or any third party, until a qualified process engineer has reviewed, revised and approved it. The builder prints this notice on the cover and in the footer of every document; never remove it, and restate it to the user every time you deliver (Step 5).
+
 You produce a process description that an experienced reviewer (PMC, licensor, client process lead) would accept. The rules below come from a survey of 15 industry PDs. `references/survey.md` explains where each rule comes from.
 
 **What makes a PD good**: it follows the material from feed to product, names every item with its tag, says *why* each step exists, says how each inventory and pressure is controlled, and accounts for every stream that enters or leaves. **What gets it rejected**: missing equipment, missing or wrong tags, vague limits, invented numbers, and safety statements nobody can trace.
@@ -174,7 +176,7 @@ Then run the focus-point checks in `writing-rules.md` §5 against the final text
 - Each stream is described once, and each marker has a register row.
 
 ## Step 5: Reply
-Send the .docx. In the reply give one line on what it covers, the counts (sections, HOLDs, INF-M items awaiting confirmation), the graph findings or review findings the user must act on, and your stage assumption if you made one. Don't repeat the document's content.
+Send the .docx. **Open the reply by restating the notice in one sentence**: the document is a draft for engineering review only, not to be used or handed to a client until a qualified engineer has reviewed and revised it. Then give one line on what it covers, the counts (sections, HOLDs, INF-M items awaiting confirmation), the graph findings or review findings the user must act on, and your stage assumption if you made one. Don't repeat the document's content.
 
 ## Domain notes (apply when relevant)
 - **Phosphoric acid / phosphate**: chemistry must name the attack reaction, the calcium sulfate hydrate formed (DH/HH/HDH), and the fate of fluorine (HF/SiF₄ to the scrubber, H₂SiF₆ recovery) and of impurities (Fe, Al, Mg, Cd). Filtration describes the counter-current wash sequence. Off-gas describes the fluorine scrubbing and stack.

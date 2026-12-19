@@ -142,6 +142,12 @@ function table(columns, rows, widthsPct) {
   });
 }
 
+// ---------- draft notice: always printed, not configurable
+const DRAFT_NOTICE = "This document was prepared with AI assistance. It must not be used for design, procurement, " +
+  "construction, operation or safety studies, and must not be handed over to a client or any third party, " +
+  "until a qualified process engineer has reviewed, revised and approved it.";
+const noticeBorder = { style: BorderStyle.SINGLE, size: 6, color: T.holdText, space: 6 };
+
 // ---------- header / footer
 const docTitle = (M.title || "Process Description");
 const unitLine = [M.unit, M.unitNo ? `Unit ${M.unitNo}` : null].filter(Boolean).join(" - ");
@@ -177,7 +183,8 @@ const footer = new Footer({ children: [new Paragraph({
   children: [new TextRun({ text: footLeft, size: 14, color: T.muted }),
     new TextRun({ text: "\t" + footRight, size: 14, color: T.muted })],
   tabStops: [{ type: D.TabStopType.RIGHT, position: CONTENT_W }],
-})] });
+}), new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 40 }, children: [
+  new TextRun({ text: "DRAFT - AI-assisted. Not for use or client issue until reviewed and approved by a qualified engineer.", size: 13, bold: true, color: T.holdText })] })] });
 
 // ---------- cover
 function cover() {
@@ -199,6 +206,10 @@ function cover() {
     revs.map(r => [r.rev, r.date, r.description, r.prepared || "", r.checked || "", r.approved || ""]), [7, 14, 37, 14, 14, 14]));
   const holds = (C.register || []).filter(r => r.type === "HOLD" && (r.status || "Open") !== "Closed").length;
   if (holds) out.push(new Paragraph({ spacing: { before: 240 }, children: runs(`This revision contains ${holds} open [HOLD] item(s), listed in Annex A.`, { size: 18, color: T.muted }) }));
+  out.push(new Paragraph({ spacing: { before: 360 }, shading: { type: ShadingType.CLEAR, fill: T.holdFill, color: "auto" },
+    border: { top: noticeBorder, bottom: noticeBorder, left: noticeBorder, right: noticeBorder },
+    children: [new TextRun({ text: "DRAFT FOR ENGINEERING REVIEW ONLY. ", bold: true, size: 18, color: T.holdText }),
+      new TextRun({ text: DRAFT_NOTICE, size: 18, color: T.holdText })] }));
   out.push(new Paragraph({ children: [new PageBreak()] }));
   if (C.history && C.history.length) {
     out.push(new Paragraph({ spacing: { after: 120 }, children: [new TextRun({ text: "REVISION HISTORY", bold: true, color: T.heading1, size: 24, font: HFONT })] }));

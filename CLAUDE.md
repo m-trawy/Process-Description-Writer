@@ -33,6 +33,8 @@ These are load-bearing. Breaking one produces a document that reads fine and is 
 - **The skill is company-neutral.** No organisation name, logo, address or house style is
   built in. Project and organisation details come from the user (SKILL.md Step 0B) and
   are spelled exactly as given. Never invent them or carry them over from another job.
+- **Every output carries the draft-for-review notice.** `build_docx.js` prints it on the cover
+  and in the footer; SKILL.md restates it in every reply. Do not add an option to remove it.
 - **A logo is only ever the file the user supplied.** Never draw, recreate or fetch one.
 - **Styles live in `scripts/themes.json`.** Add a style there rather than hard-coding
   colours or fonts in `build_docx.js`; every key must exist in every theme.
