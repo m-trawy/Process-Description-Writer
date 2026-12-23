@@ -222,7 +222,7 @@ between the scripts and the extension points.
 
 ## License
 
-No licence has been chosen for this repository yet.
+MIT. See [LICENSE](LICENSE).
 
 The PID Knowledge Graph test case in `tests/pidkg_c201/` (drawings, page readings and plant
 model) is from the [AI P&ID Generator](https://github.com/ScottDuncanAI/AI-PID-Generator),
