@@ -9,6 +9,10 @@ By Mohamed El Trawy ([@m-trawy](https://github.com/m-trawy)).
 process description that says how the plant works, names every item by its tag, and lists
 every gap instead of filling it.**
 
+<p align="center"><a href="docs/process-description-skill.mp4"><img src="docs/process-description-skill.gif" width="480" alt="Animation: a P&amp;ID is read node by node while the process description is written beside it"></a></p>
+
+<p align="center"><em>P&amp;ID in, process description out (25 s; click for the full-resolution video). The branding in the animation is the author's own example: the skill adds no company name, logo or style of its own.</em></p>
+
 [![Two pages of the C-201 depropanizer process description](docs/example-pages.png)](examples/c201/C-201%20Process%20Description.pdf)
 
 *Cover and Section 4 of the [C-201 depropanizer example](examples/c201/), written from a
